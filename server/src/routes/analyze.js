@@ -1,0 +1,37 @@
+import { Router } from "express";
+import {rateLimit} from "express-rate-limit";
+import { analyzeRequest } from "../services/ai.js";
+
+const router = Router();
+
+const MIN_LENGTH = 10;
+const MAX_LENGTH = 5000;
+
+// Stricter limit for the endpoint that costs money
+const analyzeLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 20,
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+  message: { error: "You have reached the analysis limit. Please wait a few minutes and try again." },
+});
+
+router.post("/analyze", analyzeLimiter, async (req, res, next) => {
+  try {
+    const text = typeof req.body?.text === "string" ? req.body.text.trim() : "";
+
+    if (text.length < MIN_LENGTH) {
+      return res.status(400).json({ error: "Please paste a project request (at least 10 characters)." });
+    }
+    if (text.length > MAX_LENGTH) {
+      return res.status(400).json({ error: `That request is too long. Please keep it under ${MAX_LENGTH} characters.` });
+    }
+
+    const analysis = await analyzeRequest(text);
+    res.json({ original: text, analysis });
+  } catch (err) {
+    next(err);
+  }
+});
+
+export default router;

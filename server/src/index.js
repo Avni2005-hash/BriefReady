@@ -1,7 +1,8 @@
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
-import rateLimit from "express-rate-limit";
+import {rateLimit} from "express-rate-limit";
+import analyzeRouter from "./routes/analyze.js";
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -34,7 +35,7 @@ app.use(
   })
 );
 
-// Routes will be added here in Step 7 (app.use("/api", analyzeRouter))
+app.use("/api", analyzeRouter);
 
 // Unknown URL
 app.use((req, res) => {
@@ -44,10 +45,10 @@ app.use((req, res) => {
 // Central error handler (must have 4 arguments)
 app.use((err, req, res, next) => {
   const status = err.status || 500;
-  if (status >= 500) console.error(err);
+  if (status >= 500 && !err.expose) console.error(err);
   res.status(status).json({
     error:
-      status >= 500
+      status >= 500 && !err.expose
         ? "Something went wrong on the server."
         : err.message || "Bad request",
   });
