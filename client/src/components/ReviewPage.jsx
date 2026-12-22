@@ -1,10 +1,14 @@
 import { useState } from "react";
 import OriginalText from "./OriginalText";
 import ItemsPanel from "./ItemsPanel";
+import BriefEditor from "./BriefEditor";
+import { buildBrief, countOpen } from "../brief";
 import { BADGE, LABEL } from "../constants";
 
 export default function ReviewPage({ original, analysis, onBack }) {
+  const [tab, setTab] = useState("review");
   const [activeId, setActiveId] = useState(null);
+  const [brief, setBrief] = useState(() => buildBrief(analysis));
   const { items, vagueTerms, risks } = analysis;
 
   const count = (label) => items.filter((i) => i.label === label).length;
@@ -17,6 +21,17 @@ export default function ReviewPage({ original, analysis, onBack }) {
         ?.scrollIntoView({ behavior: "smooth", block: "center" });
     }
   }
+
+  function resetBrief() {
+    if (window.confirm("Discard your edits and rebuild the brief from the analysis?")) {
+      setBrief(buildBrief(analysis));
+    }
+  }
+
+  const TABS = [
+    { id: "review", label: "Review" },
+    { id: "brief", label: `Brief (${countOpen(brief)} to confirm)` },
+  ];
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-6">
@@ -34,50 +49,75 @@ export default function ReviewPage({ original, analysis, onBack }) {
         </button>
       </header>
 
-      <div className="mb-5 flex flex-wrap gap-2 text-sm font-semibold">
-        {["confirmed", "unclear", "missing"].map((l) => (
-          <span key={l} className={`rounded-full px-3 py-1 ${BADGE[l]}`}>
-            {count(l)} {LABEL[l]}
-          </span>
+      <div className="mb-5 flex flex-wrap gap-2" role="tablist" aria-label="Sections">
+        {TABS.map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            role="tab"
+            aria-selected={tab === t.id}
+            onClick={() => setTab(t.id)}
+            className={`rounded-lg px-4 py-2 text-sm font-semibold ${
+              tab === t.id
+                ? "bg-indigo-600 text-white"
+                : "border border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
+            }`}
+          >
+            {t.label}
+          </button>
         ))}
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-2">
-        <section className="h-fit rounded-xl border border-slate-200 bg-white p-5 shadow-sm lg:sticky lg:top-4">
-          <h2 className="text-lg font-semibold text-slate-900">Original request</h2>
-
-          <div className="mt-2 flex flex-wrap gap-3 text-xs text-slate-600">
-            <span className="rounded bg-green-100 px-1.5 py-0.5">Confirmed</span>
-            <span className="rounded bg-amber-100 px-1.5 py-0.5">Unclear</span>
-            <span className="rounded bg-amber-200 px-1.5 py-0.5 underline decoration-wavy decoration-amber-600 underline-offset-4">
-              Vague term
-            </span>
+      {tab === "review" && (
+        <>
+          <div className="mb-5 flex flex-wrap gap-2 text-sm font-semibold">
+            {["confirmed", "unclear", "missing"].map((l) => (
+              <span key={l} className={`rounded-full px-3 py-1 ${BADGE[l]}`}>
+                {count(l)} {LABEL[l]}
+              </span>
+            ))}
           </div>
 
-          <div className="mt-4 rounded-lg bg-slate-50 p-4">
-            <OriginalText
-              original={original}
+          <div className="grid gap-5 lg:grid-cols-2">
+            <section className="h-fit rounded-xl border border-slate-200 bg-white p-5 shadow-sm lg:sticky lg:top-4">
+              <h2 className="text-lg font-semibold text-slate-900">Original request</h2>
+
+              <div className="mt-2 flex flex-wrap gap-3 text-xs text-slate-600">
+                <span className="rounded bg-green-100 px-1.5 py-0.5">Confirmed</span>
+                <span className="rounded bg-amber-100 px-1.5 py-0.5">Unclear</span>
+                <span className="rounded bg-amber-200 px-1.5 py-0.5 underline decoration-wavy decoration-amber-600 underline-offset-4">
+                  Vague term
+                </span>
+              </div>
+
+              <div className="mt-4 rounded-lg bg-slate-50 p-4">
+                <OriginalText
+                  original={original}
+                  items={items}
+                  vagueTerms={vagueTerms}
+                  activeId={activeId}
+                  onSelect={select}
+                />
+              </div>
+
+              <p className="mt-3 text-xs text-slate-500">
+                Click a highlighted phrase to see its item. Missing items have no
+                highlight, because the request does not mention them.
+              </p>
+            </section>
+
+            <ItemsPanel
               items={items}
               vagueTerms={vagueTerms}
+              risks={risks}
               activeId={activeId}
               onSelect={select}
             />
           </div>
+        </>
+      )}
 
-          <p className="mt-3 text-xs text-slate-500">
-            Click a highlighted phrase to see its item. Missing items have no
-            highlight, because the request does not mention them.
-          </p>
-        </section>
-
-        <ItemsPanel
-          items={items}
-          vagueTerms={vagueTerms}
-          risks={risks}
-          activeId={activeId}
-          onSelect={select}
-        />
-      </div>
+      {tab === "brief" && <BriefEditor brief={brief} setBrief={setBrief} onReset={resetBrief} />}
     </div>
   );
 }
