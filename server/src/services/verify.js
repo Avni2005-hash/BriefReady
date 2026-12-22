@@ -187,6 +187,11 @@ export function verifyAnalysis(original, raw) {
   for (const v of Array.isArray(raw.vagueTerms) ? raw.vagueTerms.slice(0, 20) : []) {
     const span = findSpan(o, original, v?.quote);
     if (!span) continue;
+    const insideConfirmed = items.some(
+      (it) => it.label === "confirmed" && it.start != null && span.start >= it.start && span.end <= it.end
+    );
+    const ruleBacked = ruleHits.some((h) => overlaps(h, span));
+    if (insideConfirmed && !ruleBacked) continue;
     if (vagueTerms.some((x) => overlaps(x, span))) continue;
     vagueTerms.push({
       term: clean(v.term, 60) || span.quote,

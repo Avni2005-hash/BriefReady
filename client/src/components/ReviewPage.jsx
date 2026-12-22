@@ -1,16 +1,11 @@
 import { useState } from "react";
 import OriginalText from "./OriginalText";
-
-const BADGE = {
-  confirmed: "bg-green-100 text-green-800",
-  unclear: "bg-amber-100 text-amber-800",
-  missing: "bg-red-100 text-red-800",
-};
-const LABEL = { confirmed: "Confirmed", unclear: "Unclear", missing: "Missing" };
+import ItemsPanel from "./ItemsPanel";
+import { BADGE, LABEL } from "../constants";
 
 export default function ReviewPage({ original, analysis, onBack }) {
   const [activeId, setActiveId] = useState(null);
-  const { items, vagueTerms } = analysis;
+  const { items, vagueTerms, risks } = analysis;
 
   const count = (label) => items.filter((i) => i.label === label).length;
 
@@ -48,17 +43,14 @@ export default function ReviewPage({ original, analysis, onBack }) {
       </div>
 
       <div className="grid gap-5 lg:grid-cols-2">
-        {/* Left: original wording */}
         <section className="h-fit rounded-xl border border-slate-200 bg-white p-5 shadow-sm lg:sticky lg:top-4">
           <h2 className="text-lg font-semibold text-slate-900">Original request</h2>
 
           <div className="mt-2 flex flex-wrap gap-3 text-xs text-slate-600">
-            <span><span className="rounded bg-green-100 px-1.5 py-0.5">Confirmed</span></span>
-            <span><span className="rounded bg-amber-100 px-1.5 py-0.5">Unclear</span></span>
-            <span>
-              <span className="rounded bg-amber-200 px-1.5 py-0.5 underline decoration-wavy decoration-amber-600 underline-offset-4">
-                Vague term
-              </span>
+            <span className="rounded bg-green-100 px-1.5 py-0.5">Confirmed</span>
+            <span className="rounded bg-amber-100 px-1.5 py-0.5">Unclear</span>
+            <span className="rounded bg-amber-200 px-1.5 py-0.5 underline decoration-wavy decoration-amber-600 underline-offset-4">
+              Vague term
             </span>
           </div>
 
@@ -78,31 +70,13 @@ export default function ReviewPage({ original, analysis, onBack }) {
           </p>
         </section>
 
-        {/* Right: analysis (temporary list, replaced by cards in Step 4) */}
-        <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-          <h2 className="text-lg font-semibold text-slate-900">Requirements found</h2>
-          <ul className="mt-3 space-y-2">
-            {items.map((it) => (
-              <li key={it.id}>
-                <button
-                  type="button"
-                  onClick={() => select(activeId === it.id ? null : it.id)}
-                  className={`w-full rounded-lg border p-3 text-left hover:bg-slate-50 ${
-                    activeId === it.id ? "border-indigo-500 ring-2 ring-indigo-200" : "border-slate-200"
-                  }`}
-                >
-                  <span className={`mr-2 rounded-full px-2 py-0.5 text-xs font-semibold ${BADGE[it.label]}`}>
-                    {LABEL[it.label]}
-                  </span>
-                  <span className="text-sm text-slate-900">{it.text}</span>
-                  {it.quote && (
-                    <span className="mt-1 block text-xs italic text-slate-500">"{it.quote}"</span>
-                  )}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <ItemsPanel
+          items={items}
+          vagueTerms={vagueTerms}
+          risks={risks}
+          activeId={activeId}
+          onSelect={select}
+        />
       </div>
     </div>
   );
