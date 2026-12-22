@@ -1,6 +1,7 @@
 import { Router } from "express";
 import {rateLimit} from "express-rate-limit";
 import { analyzeRequest } from "../services/ai.js";
+import { verifyAnalysis } from "../services/verify.js";
 
 const router = Router();
 
@@ -27,7 +28,8 @@ router.post("/analyze", analyzeLimiter, async (req, res, next) => {
       return res.status(400).json({ error: `That request is too long. Please keep it under ${MAX_LENGTH} characters.` });
     }
 
-    const analysis = await analyzeRequest(text);
+    const raw = await analyzeRequest(text);
+    const analysis = verifyAnalysis(text, raw);
     res.json({ original: text, analysis });
   } catch (err) {
     next(err);
