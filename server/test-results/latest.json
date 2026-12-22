@@ -1,0 +1,2223 @@
+[
+  {
+    "id": 1,
+    "name": "Classic vague request",
+    "ok": true,
+    "failed": [],
+    "error": null,
+    "ms": 7894,
+    "confirmed": 0,
+    "unclear": 2,
+    "missing": 7,
+    "vague": 2,
+    "questions": 9,
+    "quotesChecked": 2,
+    "quotesFailed": 0,
+    "rulesAdded": 0,
+    "result": {
+      "isProjectRequest": true,
+      "notProjectReason": null,
+      "overview": null,
+      "items": [
+        {
+          "id": 1,
+          "label": "unclear",
+          "category": "design",
+          "text": "Build a modern website",
+          "quote": "modern website",
+          "start": 8,
+          "end": 22,
+          "priority": "high",
+          "verified": true,
+          "note": null
+        },
+        {
+          "id": 2,
+          "label": "unclear",
+          "category": "timeline",
+          "text": "Build quickly",
+          "quote": "quickly",
+          "start": 23,
+          "end": 30,
+          "priority": "medium",
+          "verified": true,
+          "note": null
+        },
+        {
+          "id": 3,
+          "label": "missing",
+          "category": "project_type",
+          "text": "Specific project type or purpose of the website",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "high",
+          "verified": false,
+          "note": null
+        },
+        {
+          "id": 4,
+          "label": "missing",
+          "category": "pages",
+          "text": "Number of pages or screens required",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "high",
+          "verified": false,
+          "note": null
+        },
+        {
+          "id": 5,
+          "label": "missing",
+          "category": "features",
+          "text": "Specific features and functionality",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "high",
+          "verified": false,
+          "note": null
+        },
+        {
+          "id": 6,
+          "label": "missing",
+          "category": "content",
+          "text": "Who will supply text, images, and branding assets",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "medium",
+          "verified": false,
+          "note": null
+        },
+        {
+          "id": 7,
+          "label": "missing",
+          "category": "budget",
+          "text": "Budget or payment terms",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "high",
+          "verified": false,
+          "note": null
+        },
+        {
+          "id": 8,
+          "label": "missing",
+          "category": "technical",
+          "text": "Technical platform, hosting, and integration details",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "high",
+          "verified": false,
+          "note": null
+        },
+        {
+          "id": 9,
+          "label": "missing",
+          "category": "definition_of_done",
+          "text": "Definition of done for project completion",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "medium",
+          "verified": false,
+          "note": null
+        }
+      ],
+      "vagueTerms": [
+        {
+          "term": "modern",
+          "quote": "modern",
+          "start": 8,
+          "end": 14,
+          "why": "It is a subjective style term and does not specify exact design preferences or visual guidelines.",
+          "source": "ai"
+        },
+        {
+          "term": "quickly",
+          "quote": "quickly",
+          "start": 23,
+          "end": 30,
+          "why": "It is a subjective timeframe and does not specify a concrete delivery date or deadline.",
+          "source": "ai"
+        }
+      ],
+      "deliverables": [],
+      "questions": [
+        {
+          "question": "What specific type of website are you looking to build and what is its main purpose?",
+          "priority": "high",
+          "relatedItemId": 3,
+          "generated": false
+        },
+        {
+          "question": "What specific pages or screens need to be included in the website?",
+          "priority": "high",
+          "relatedItemId": 4,
+          "generated": false
+        },
+        {
+          "question": "What specific features and functionality should the website have?",
+          "priority": "high",
+          "relatedItemId": 5,
+          "generated": false
+        },
+        {
+          "question": "Can you clarify what design style you mean by modern?",
+          "priority": "high",
+          "relatedItemId": 1,
+          "generated": false
+        },
+        {
+          "question": "What is your budget for this project?",
+          "priority": "high",
+          "relatedItemId": 7,
+          "generated": false
+        },
+        {
+          "question": "Do you have a preferred platform, hosting provider, or technical stack?",
+          "priority": "high",
+          "relatedItemId": 8,
+          "generated": false
+        },
+        {
+          "question": "What is your target deadline when you say quickly?",
+          "priority": "medium",
+          "relatedItemId": 2,
+          "generated": false
+        },
+        {
+          "question": "Who will provide the content, images, and logo for the website?",
+          "priority": "medium",
+          "relatedItemId": 6,
+          "generated": false
+        },
+        {
+          "question": "How will you determine when the project is fully complete and ready to launch?",
+          "priority": "medium",
+          "relatedItemId": 9,
+          "generated": false
+        }
+      ],
+      "risks": [
+        {
+          "text": "The request lacks scope, features, and technical details, making it impossible to estimate cost or timeline accurately.",
+          "severity": "high"
+        }
+      ],
+      "verification": {
+        "quotesChecked": 2,
+        "quotesFailed": 0,
+        "downgraded": 0,
+        "ruleTermsAdded": 0,
+        "questionsAdded": 0,
+        "deliverablesDropped": 0
+      }
+    }
+  },
+  {
+    "id": 2,
+    "name": "Bakery, partly specified",
+    "ok": true,
+    "failed": [],
+    "error": null,
+    "ms": 12092,
+    "confirmed": 3,
+    "unclear": 2,
+    "missing": 5,
+    "vague": 2,
+    "questions": 6,
+    "quotesChecked": 5,
+    "quotesFailed": 0,
+    "rulesAdded": 0,
+    "result": {
+      "isProjectRequest": true,
+      "notProjectReason": null,
+      "overview": "Confirmed so far: A website for a bakery; An online ordering form; Client will supply the photos.",
+      "items": [
+        {
+          "id": 1,
+          "label": "confirmed",
+          "category": "project_type",
+          "text": "A website for a bakery",
+          "quote": "a website for my bakery",
+          "start": 11,
+          "end": 34,
+          "priority": "high",
+          "verified": true,
+          "note": null
+        },
+        {
+          "id": 2,
+          "label": "unclear",
+          "category": "design",
+          "text": "Modern design look",
+          "quote": "modern",
+          "start": 51,
+          "end": 57,
+          "priority": "medium",
+          "verified": true,
+          "note": null
+        },
+        {
+          "id": 3,
+          "label": "confirmed",
+          "category": "features",
+          "text": "An online ordering form",
+          "quote": "online ordering form",
+          "start": 70,
+          "end": 90,
+          "priority": "high",
+          "verified": true,
+          "note": null
+        },
+        {
+          "id": 4,
+          "label": "confirmed",
+          "category": "content",
+          "text": "Client will supply the photos",
+          "quote": "I'll send the photos myself",
+          "start": 92,
+          "end": 119,
+          "priority": "low",
+          "verified": true,
+          "note": null
+        },
+        {
+          "id": 5,
+          "label": "unclear",
+          "category": "timeline",
+          "text": "Completion deadline by the end of next month",
+          "quote": "by the end of next month",
+          "start": 129,
+          "end": 153,
+          "priority": "high",
+          "verified": true,
+          "note": null
+        },
+        {
+          "id": 6,
+          "label": "missing",
+          "category": "pages",
+          "text": "Specific pages or screens required",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "high",
+          "verified": false,
+          "note": null
+        },
+        {
+          "id": 7,
+          "label": "missing",
+          "category": "content",
+          "text": "Who will supply the written text content",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "medium",
+          "verified": false,
+          "note": null
+        },
+        {
+          "id": 8,
+          "label": "missing",
+          "category": "budget",
+          "text": "Budget or payment terms",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "high",
+          "verified": false,
+          "note": null
+        },
+        {
+          "id": 9,
+          "label": "missing",
+          "category": "technical",
+          "text": "Platform, hosting, domain, and payment gateway for orders",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "high",
+          "verified": false,
+          "note": null
+        },
+        {
+          "id": 10,
+          "label": "missing",
+          "category": "definition_of_done",
+          "text": "Definition of done",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "medium",
+          "verified": false,
+          "note": null
+        }
+      ],
+      "vagueTerms": [
+        {
+          "term": "modern",
+          "quote": "modern",
+          "start": 51,
+          "end": 57,
+          "why": "It is subjective and does not specify particular visual styles or brand preferences.",
+          "source": "ai"
+        },
+        {
+          "term": "next month",
+          "quote": "next month",
+          "start": 143,
+          "end": 153,
+          "why": "It does not provide a specific calendar date or day for the deadline.",
+          "source": "ai"
+        }
+      ],
+      "deliverables": [
+        {
+          "text": "A website for a bakery",
+          "sourceItemId": 1,
+          "done": false
+        },
+        {
+          "text": "An online ordering form",
+          "sourceItemId": 3,
+          "done": false
+        }
+      ],
+      "questions": [
+        {
+          "question": "What specific calendar date is the deadline for the website?",
+          "priority": "high",
+          "relatedItemId": 5,
+          "generated": false
+        },
+        {
+          "question": "What specific features or payment methods should the online ordering form include?",
+          "priority": "high",
+          "relatedItemId": null,
+          "generated": false
+        },
+        {
+          "question": "What specific pages do you want on the website (e.g., Home, Menu, About Us, Contact)?",
+          "priority": "high",
+          "relatedItemId": 6,
+          "generated": false
+        },
+        {
+          "question": "What platform or hosting preferences do you have, and who will write the text content for the site?",
+          "priority": "high",
+          "relatedItemId": 9,
+          "generated": false
+        },
+        {
+          "question": "What is your budget for this project?",
+          "priority": "high",
+          "relatedItemId": 8,
+          "generated": false
+        },
+        {
+          "question": "What examples of modern design styles or competitor websites do you like?",
+          "priority": "medium",
+          "relatedItemId": 2,
+          "generated": false
+        }
+      ],
+      "risks": [
+        {
+          "text": "The deadline is tied to a vague relative timeframe ('next month') rather than a fixed date.",
+          "severity": "medium"
+        },
+        {
+          "text": "Online ordering typically requires payment gateway integration, but no technical details or payment requirements were provided.",
+          "severity": "high"
+        }
+      ],
+      "verification": {
+        "quotesChecked": 5,
+        "quotesFailed": 0,
+        "downgraded": 0,
+        "ruleTermsAdded": 0,
+        "questionsAdded": 0,
+        "deliverablesDropped": 0
+      }
+    }
+  },
+  {
+    "id": 3,
+    "name": "Detailed, well-written request",
+    "ok": true,
+    "failed": [],
+    "error": null,
+    "ms": 3725,
+    "confirmed": 7,
+    "unclear": 0,
+    "missing": 4,
+    "vague": 0,
+    "questions": 4,
+    "quotesChecked": 7,
+    "quotesFailed": 0,
+    "rulesAdded": 0,
+    "result": {
+      "isProjectRequest": true,
+      "notProjectReason": null,
+      "overview": "Confirmed so far: A website for a dental clinic; 5 pages total: Home, Services, Team, Pricing and Contact; Booking form on the Contact page that sends emails to reception@example.com; Client will supply all text and photos by 10 January; Launch by 28 February; The site must work on mobile; Done when the client signs off on the staging site.",
+      "items": [
+        {
+          "id": 1,
+          "label": "confirmed",
+          "category": "project_type",
+          "text": "A website for a dental clinic",
+          "quote": "website for our dental clinic",
+          "start": 17,
+          "end": 46,
+          "priority": "high",
+          "verified": true,
+          "note": null
+        },
+        {
+          "id": 2,
+          "label": "confirmed",
+          "category": "pages",
+          "text": "5 pages total: Home, Services, Team, Pricing and Contact",
+          "quote": "5-page website for our dental clinic: Home, Services, Team, Pricing and Contact",
+          "start": 10,
+          "end": 89,
+          "priority": "high",
+          "verified": true,
+          "note": null
+        },
+        {
+          "id": 3,
+          "label": "confirmed",
+          "category": "features",
+          "text": "Booking form on the Contact page that sends emails to reception@example.com",
+          "quote": "The Contact page needs a booking form that emails reception@example.com",
+          "start": 91,
+          "end": 162,
+          "priority": "high",
+          "verified": true,
+          "note": null
+        },
+        {
+          "id": 4,
+          "label": "confirmed",
+          "category": "content",
+          "text": "Client will supply all text and photos by 10 January",
+          "quote": "We will supply all text and photos by 10 January",
+          "start": 164,
+          "end": 212,
+          "priority": "medium",
+          "verified": true,
+          "note": null
+        },
+        {
+          "id": 5,
+          "label": "confirmed",
+          "category": "timeline",
+          "text": "Launch by 28 February",
+          "quote": "Launch by 28 February",
+          "start": 214,
+          "end": 235,
+          "priority": "high",
+          "verified": true,
+          "note": null
+        },
+        {
+          "id": 6,
+          "label": "confirmed",
+          "category": "technical",
+          "text": "The site must work on mobile",
+          "quote": "The site must work on mobile",
+          "start": 237,
+          "end": 265,
+          "priority": "high",
+          "verified": true,
+          "note": null
+        },
+        {
+          "id": 7,
+          "label": "confirmed",
+          "category": "definition_of_done",
+          "text": "Done when the client signs off on the staging site",
+          "quote": "We will consider it done when we have signed off on the staging site",
+          "start": 267,
+          "end": 335,
+          "priority": "high",
+          "verified": true,
+          "note": null
+        },
+        {
+          "id": 8,
+          "label": "missing",
+          "category": "design",
+          "text": "Visual design, branding guidelines, or style preferences",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "medium",
+          "verified": false,
+          "note": null
+        },
+        {
+          "id": 9,
+          "label": "missing",
+          "category": "budget",
+          "text": "Budget or payment terms",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "medium",
+          "verified": false,
+          "note": null
+        },
+        {
+          "id": 10,
+          "label": "missing",
+          "category": "technical",
+          "text": "Hosting platform, domain name registration, and CMS requirements",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "high",
+          "verified": false,
+          "note": null
+        },
+        {
+          "id": 11,
+          "label": "missing",
+          "category": "responsibilities",
+          "text": "Who is responsible for domain setup, DNS configuration, and ongoing maintenance",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "medium",
+          "verified": false,
+          "note": null
+        }
+      ],
+      "vagueTerms": [],
+      "deliverables": [
+        {
+          "text": "5-page website (Home, Services, Team, Pricing and Contact)",
+          "sourceItemId": 2,
+          "done": false
+        },
+        {
+          "text": "Booking form on the Contact page configured to email reception@example.com",
+          "sourceItemId": 3,
+          "done": false
+        },
+        {
+          "text": "Mobile-responsive website version",
+          "sourceItemId": 6,
+          "done": false
+        },
+        {
+          "text": "Staging site for client sign-off",
+          "sourceItemId": 7,
+          "done": false
+        }
+      ],
+      "questions": [
+        {
+          "question": "Where will the website be hosted, and do you already have a domain name registered?",
+          "priority": "high",
+          "relatedItemId": 10,
+          "generated": false
+        },
+        {
+          "question": "Do you have any existing brand guidelines, logos, or design references we should follow?",
+          "priority": "medium",
+          "relatedItemId": 8,
+          "generated": false
+        },
+        {
+          "question": "What is the agreed budget and payment schedule for this project?",
+          "priority": "medium",
+          "relatedItemId": 9,
+          "generated": false
+        },
+        {
+          "question": "Will you need a Content Management System (CMS) to update the text and photos yourself after launch?",
+          "priority": "medium",
+          "relatedItemId": 10,
+          "generated": false
+        }
+      ],
+      "risks": [],
+      "verification": {
+        "quotesChecked": 7,
+        "quotesFailed": 0,
+        "downgraded": 0,
+        "ruleTermsAdded": 0,
+        "questionsAdded": 0,
+        "deliverablesDropped": 0
+      }
+    }
+  },
+  {
+    "id": 4,
+    "name": "App idea with vague terms",
+    "ok": true,
+    "failed": [],
+    "error": null,
+    "ms": 20840,
+    "confirmed": 1,
+    "unclear": 4,
+    "missing": 7,
+    "vague": 4,
+    "questions": 11,
+    "quotesChecked": 5,
+    "quotesFailed": 0,
+    "rulesAdded": 0,
+    "result": {
+      "isProjectRequest": true,
+      "notProjectReason": null,
+      "overview": "Confirmed so far: An app for dog walkers.",
+      "items": [
+        {
+          "id": 1,
+          "label": "unclear",
+          "category": "project_type",
+          "text": "An app like Uber",
+          "quote": "like Uber",
+          "start": 14,
+          "end": 23,
+          "priority": "high",
+          "verified": true,
+          "note": null
+        },
+        {
+          "id": 2,
+          "label": "confirmed",
+          "category": "project_type",
+          "text": "An app for dog walkers",
+          "quote": "for dog walkers",
+          "start": 28,
+          "end": 43,
+          "priority": "high",
+          "verified": true,
+          "note": null
+        },
+        {
+          "id": 3,
+          "label": "unclear",
+          "category": "design",
+          "text": "The app should be simple",
+          "quote": "simple",
+          "start": 58,
+          "end": 64,
+          "priority": "medium",
+          "verified": true,
+          "note": null
+        },
+        {
+          "id": 4,
+          "label": "unclear",
+          "category": "design",
+          "text": "The app should be user-friendly",
+          "quote": "user-friendly",
+          "start": 69,
+          "end": 82,
+          "priority": "medium",
+          "verified": true,
+          "note": null
+        },
+        {
+          "id": 5,
+          "label": "unclear",
+          "category": "timeline",
+          "text": "The project deadline is ASAP",
+          "quote": "ASAP",
+          "start": 84,
+          "end": 88,
+          "priority": "high",
+          "verified": true,
+          "note": null
+        },
+        {
+          "id": 6,
+          "label": "missing",
+          "category": "pages",
+          "text": "Specific screens and pages required",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "high",
+          "verified": false,
+          "note": null
+        },
+        {
+          "id": 7,
+          "label": "missing",
+          "category": "features",
+          "text": "Core feature set and functionality details",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "high",
+          "verified": false,
+          "note": null
+        },
+        {
+          "id": 8,
+          "label": "missing",
+          "category": "content",
+          "text": "Provision of text, images, and branding assets",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "medium",
+          "verified": false,
+          "note": null
+        },
+        {
+          "id": 9,
+          "label": "missing",
+          "category": "budget",
+          "text": "Project budget or payment terms",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "high",
+          "verified": false,
+          "note": null
+        },
+        {
+          "id": 10,
+          "label": "missing",
+          "category": "responsibilities",
+          "text": "Division of responsibilities between client and team",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "medium",
+          "verified": false,
+          "note": null
+        },
+        {
+          "id": 11,
+          "label": "missing",
+          "category": "technical",
+          "text": "Platform, hosting, integrations, and technology stack",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "high",
+          "verified": false,
+          "note": null
+        },
+        {
+          "id": 12,
+          "label": "missing",
+          "category": "definition_of_done",
+          "text": "Definition of done for project completion",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "medium",
+          "verified": false,
+          "note": null
+        }
+      ],
+      "vagueTerms": [
+        {
+          "term": "like Uber",
+          "quote": "like Uber",
+          "start": 14,
+          "end": 23,
+          "why": "It does not specify which exact features of Uber need to be replicated.",
+          "source": "ai"
+        },
+        {
+          "term": "simple",
+          "quote": "simple",
+          "start": 58,
+          "end": 64,
+          "why": "It is subjective and does not define what makes the interface or workflow simple.",
+          "source": "ai"
+        },
+        {
+          "term": "user-friendly",
+          "quote": "user-friendly",
+          "start": 69,
+          "end": 82,
+          "why": "It is a subjective quality without concrete usability criteria.",
+          "source": "ai"
+        },
+        {
+          "term": "ASAP",
+          "quote": "ASAP",
+          "start": 84,
+          "end": 88,
+          "why": "It does not specify a concrete date or timeline.",
+          "source": "ai"
+        }
+      ],
+      "deliverables": [
+        {
+          "text": "Dog walker app",
+          "sourceItemId": 2,
+          "done": false
+        }
+      ],
+      "questions": [
+        {
+          "question": "What specific features from Uber do you want included in the dog walker app?",
+          "priority": "high",
+          "relatedItemId": 1,
+          "generated": false
+        },
+        {
+          "question": "What platforms do you want to target first (e.g., iOS, Android, Web)?",
+          "priority": "high",
+          "relatedItemId": 11,
+          "generated": false
+        },
+        {
+          "question": "What is your target budget for this project?",
+          "priority": "high",
+          "relatedItemId": 9,
+          "generated": false
+        },
+        {
+          "question": "Do you have a specific calendar date in mind for the ASAP deadline?",
+          "priority": "high",
+          "relatedItemId": 5,
+          "generated": false
+        },
+        {
+          "question": "What are the main screens and user flows needed for clients and dog walkers?",
+          "priority": "high",
+          "relatedItemId": 6,
+          "generated": false
+        },
+        {
+          "question": "What technologies or third-party services (like payment gateways) should be integrated?",
+          "priority": "high",
+          "relatedItemId": 11,
+          "generated": false
+        },
+        {
+          "question": "Please clarify: Core feature set and functionality details",
+          "priority": "high",
+          "relatedItemId": 7,
+          "generated": true
+        },
+        {
+          "question": "Who will provide the branding, logos, and copy for the app?",
+          "priority": "medium",
+          "relatedItemId": 8,
+          "generated": false
+        },
+        {
+          "question": "Can you describe what a simple and user-friendly design means to you?",
+          "priority": "medium",
+          "relatedItemId": 3,
+          "generated": false
+        },
+        {
+          "question": "How will we determine when the project is fully complete and ready for launch?",
+          "priority": "medium",
+          "relatedItemId": 12,
+          "generated": false
+        },
+        {
+          "question": "You mentioned \"user-friendly\". What does that mean to you? Can you share two or three websites or apps whose look you like?",
+          "priority": "medium",
+          "relatedItemId": 4,
+          "generated": true
+        }
+      ],
+      "risks": [
+        {
+          "text": "The request combines a very broad and complex concept (an app like Uber) with an unspecified urgent deadline (ASAP) and a lack of defined features.",
+          "severity": "high"
+        }
+      ],
+      "verification": {
+        "quotesChecked": 5,
+        "quotesFailed": 0,
+        "downgraded": 0,
+        "ruleTermsAdded": 0,
+        "questionsAdded": 2,
+        "deliverablesDropped": 0
+      }
+    }
+  },
+  {
+    "id": 5,
+    "name": "Data and dashboard",
+    "ok": true,
+    "failed": [],
+    "error": null,
+    "ms": 14096,
+    "confirmed": 3,
+    "unclear": 0,
+    "missing": 9,
+    "vague": 0,
+    "questions": 9,
+    "quotesChecked": 3,
+    "quotesFailed": 0,
+    "rulesAdded": 0,
+    "result": {
+      "isProjectRequest": true,
+      "notProjectReason": null,
+      "overview": "Confirmed so far: A dashboard to see sales numbers; Pull data from Excel sheets; Managers can see the dashboard while staff cannot.",
+      "items": [
+        {
+          "id": 1,
+          "label": "confirmed",
+          "category": "features",
+          "text": "A dashboard to see sales numbers",
+          "quote": "dashboard to see our sales numbers",
+          "start": 10,
+          "end": 44,
+          "priority": "high",
+          "verified": true,
+          "note": null
+        },
+        {
+          "id": 2,
+          "label": "confirmed",
+          "category": "technical",
+          "text": "Pull data from Excel sheets",
+          "quote": "pull data from our Excel sheets",
+          "start": 56,
+          "end": 87,
+          "priority": "high",
+          "verified": true,
+          "note": null
+        },
+        {
+          "id": 3,
+          "label": "confirmed",
+          "category": "features",
+          "text": "Managers can see the dashboard while staff cannot",
+          "quote": "Managers must be able to see it, but staff should not",
+          "start": 89,
+          "end": 142,
+          "priority": "high",
+          "verified": true,
+          "note": null
+        },
+        {
+          "id": 4,
+          "label": "missing",
+          "category": "project_type",
+          "text": "Specific project type or platform",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "high",
+          "verified": false,
+          "note": null
+        },
+        {
+          "id": 5,
+          "label": "missing",
+          "category": "pages",
+          "text": "Number of screens or specific views needed on the dashboard",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "medium",
+          "verified": false,
+          "note": null
+        },
+        {
+          "id": 6,
+          "label": "missing",
+          "category": "design",
+          "text": "Design and branding requirements",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "low",
+          "verified": false,
+          "note": null
+        },
+        {
+          "id": 7,
+          "label": "missing",
+          "category": "content",
+          "text": "Details on the structure of the Excel sheets and how often they update",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "high",
+          "verified": false,
+          "note": null
+        },
+        {
+          "id": 8,
+          "label": "missing",
+          "category": "timeline",
+          "text": "Project timeline and deadline",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "high",
+          "verified": false,
+          "note": null
+        },
+        {
+          "id": 9,
+          "label": "missing",
+          "category": "budget",
+          "text": "Budget or payment terms",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "medium",
+          "verified": false,
+          "note": null
+        },
+        {
+          "id": 10,
+          "label": "missing",
+          "category": "responsibilities",
+          "text": "Responsibilities of each party",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "medium",
+          "verified": false,
+          "note": null
+        },
+        {
+          "id": 11,
+          "label": "missing",
+          "category": "technical",
+          "text": "Hosting and authentication system details for managers and staff",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "high",
+          "verified": false,
+          "note": null
+        },
+        {
+          "id": 12,
+          "label": "missing",
+          "category": "definition_of_done",
+          "text": "Definition of done",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "medium",
+          "verified": false,
+          "note": null
+        }
+      ],
+      "vagueTerms": [],
+      "deliverables": [
+        {
+          "text": "A sales numbers dashboard",
+          "sourceItemId": 1,
+          "done": false
+        },
+        {
+          "text": "Excel data integration for the dashboard",
+          "sourceItemId": 2,
+          "done": false
+        },
+        {
+          "text": "Role-based access control restricting staff and allowing managers",
+          "sourceItemId": 3,
+          "done": false
+        }
+      ],
+      "questions": [
+        {
+          "question": "How should the Excel sheets be accessed or uploaded to update the dashboard (e.g., manual upload or automated sync)?",
+          "priority": "high",
+          "relatedItemId": null,
+          "generated": false
+        },
+        {
+          "question": "How will user accounts be managed so that managers can access the dashboard and staff cannot?",
+          "priority": "high",
+          "relatedItemId": null,
+          "generated": false
+        },
+        {
+          "question": "What specific metrics, charts, or views do you need on the dashboard?",
+          "priority": "high",
+          "relatedItemId": null,
+          "generated": false
+        },
+        {
+          "question": "When do you need this dashboard completed?",
+          "priority": "high",
+          "relatedItemId": 8,
+          "generated": false
+        },
+        {
+          "question": "What platform or technology stack would you prefer for this dashboard?",
+          "priority": "high",
+          "relatedItemId": 4,
+          "generated": false
+        },
+        {
+          "question": "Please clarify: Details on the structure of the Excel sheets and how often they update",
+          "priority": "high",
+          "relatedItemId": 7,
+          "generated": true
+        },
+        {
+          "question": "Where should the dashboard be hosted?",
+          "priority": "medium",
+          "relatedItemId": 11,
+          "generated": false
+        },
+        {
+          "question": "What is your budget for this project?",
+          "priority": "medium",
+          "relatedItemId": 9,
+          "generated": false
+        },
+        {
+          "question": "How will you test and decide that the dashboard is finished and ready?",
+          "priority": "medium",
+          "relatedItemId": 12,
+          "generated": false
+        }
+      ],
+      "risks": [
+        {
+          "text": "Pulling data directly from manual Excel sheets can lead to formatting inconsistencies and integration challenges if the sheet structures change frequently.",
+          "severity": "medium"
+        }
+      ],
+      "verification": {
+        "quotesChecked": 3,
+        "quotesFailed": 0,
+        "downgraded": 0,
+        "ruleTermsAdded": 0,
+        "questionsAdded": 1,
+        "deliverablesDropped": 0
+      }
+    }
+  },
+  {
+    "id": 6,
+    "name": "Contradictory scope",
+    "ok": true,
+    "failed": [],
+    "error": null,
+    "ms": 16717,
+    "confirmed": 7,
+    "unclear": 2,
+    "missing": 5,
+    "vague": 2,
+    "questions": 8,
+    "quotesChecked": 9,
+    "quotesFailed": 0,
+    "rulesAdded": 0,
+    "result": {
+      "isProjectRequest": true,
+      "notProjectReason": null,
+      "overview": "Confirmed so far: A website needs to be built; User login functionality; Online payments functionality; An admin dashboard; Live chat functionality; Support for three languages; Deadline is one week.",
+      "items": [
+        {
+          "id": 1,
+          "label": "unclear",
+          "category": "design",
+          "text": "The website should be simple.",
+          "quote": "simple",
+          "start": 7,
+          "end": 13,
+          "priority": "medium",
+          "verified": true,
+          "note": null
+        },
+        {
+          "id": 2,
+          "label": "confirmed",
+          "category": "project_type",
+          "text": "A website needs to be built.",
+          "quote": "website",
+          "start": 14,
+          "end": 21,
+          "priority": "high",
+          "verified": true,
+          "note": null
+        },
+        {
+          "id": 3,
+          "label": "confirmed",
+          "category": "features",
+          "text": "User login functionality.",
+          "quote": "user login",
+          "start": 27,
+          "end": 37,
+          "priority": "high",
+          "verified": true,
+          "note": null
+        },
+        {
+          "id": 4,
+          "label": "confirmed",
+          "category": "features",
+          "text": "Online payments functionality.",
+          "quote": "online payments",
+          "start": 39,
+          "end": 54,
+          "priority": "high",
+          "verified": true,
+          "note": null
+        },
+        {
+          "id": 5,
+          "label": "confirmed",
+          "category": "features",
+          "text": "An admin dashboard.",
+          "quote": "an admin dashboard",
+          "start": 56,
+          "end": 74,
+          "priority": "high",
+          "verified": true,
+          "note": null
+        },
+        {
+          "id": 6,
+          "label": "confirmed",
+          "category": "features",
+          "text": "Live chat functionality.",
+          "quote": "live chat",
+          "start": 76,
+          "end": 85,
+          "priority": "medium",
+          "verified": true,
+          "note": null
+        },
+        {
+          "id": 7,
+          "label": "confirmed",
+          "category": "technical",
+          "text": "Support for three languages.",
+          "quote": "three languages",
+          "start": 102,
+          "end": 117,
+          "priority": "medium",
+          "verified": true,
+          "note": null
+        },
+        {
+          "id": 8,
+          "label": "unclear",
+          "category": "budget",
+          "text": "The budget is small.",
+          "quote": "small budget",
+          "start": 129,
+          "end": 141,
+          "priority": "high",
+          "verified": true,
+          "note": null
+        },
+        {
+          "id": 9,
+          "label": "confirmed",
+          "category": "timeline",
+          "text": "Deadline is one week.",
+          "quote": "one week",
+          "start": 162,
+          "end": 170,
+          "priority": "high",
+          "verified": true,
+          "note": null
+        },
+        {
+          "id": 10,
+          "label": "missing",
+          "category": "pages",
+          "text": "Specific pages or screen layouts required.",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "medium",
+          "verified": false,
+          "note": null
+        },
+        {
+          "id": 11,
+          "label": "missing",
+          "category": "content",
+          "text": "Who supplies text, images, and logo.",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "medium",
+          "verified": false,
+          "note": null
+        },
+        {
+          "id": 12,
+          "label": "missing",
+          "category": "responsibilities",
+          "text": "Who is responsible for what tasks.",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "low",
+          "verified": false,
+          "note": null
+        },
+        {
+          "id": 13,
+          "label": "missing",
+          "category": "technical",
+          "text": "Preferred platforms, hosting, or third-party payment and chat providers.",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "high",
+          "verified": false,
+          "note": null
+        },
+        {
+          "id": 14,
+          "label": "missing",
+          "category": "definition_of_done",
+          "text": "Definition of done for project completion.",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "medium",
+          "verified": false,
+          "note": null
+        }
+      ],
+      "vagueTerms": [
+        {
+          "term": "simple",
+          "quote": "simple",
+          "start": 7,
+          "end": 13,
+          "why": "It does not define what design aesthetic or level of feature complexity is expected.",
+          "source": "ai"
+        },
+        {
+          "term": "small budget",
+          "quote": "small budget",
+          "start": 129,
+          "end": 141,
+          "why": "It does not specify a concrete numerical budget amount.",
+          "source": "ai"
+        }
+      ],
+      "deliverables": [
+        {
+          "text": "Website",
+          "sourceItemId": 2,
+          "done": false
+        },
+        {
+          "text": "User login system",
+          "sourceItemId": 3,
+          "done": false
+        },
+        {
+          "text": "Online payments integration",
+          "sourceItemId": 4,
+          "done": false
+        },
+        {
+          "text": "Admin dashboard",
+          "sourceItemId": 5,
+          "done": false
+        },
+        {
+          "text": "Live chat feature",
+          "sourceItemId": 6,
+          "done": false
+        },
+        {
+          "text": "Support for three languages",
+          "sourceItemId": 7,
+          "done": false
+        },
+        {
+          "text": "Website delivered in one week",
+          "sourceItemId": 9,
+          "done": false
+        }
+      ],
+      "questions": [
+        {
+          "question": "What specific numerical amount or range do you mean by a small budget?",
+          "priority": "high",
+          "relatedItemId": 8,
+          "generated": false
+        },
+        {
+          "question": "Which three specific languages do you need the website to support?",
+          "priority": "high",
+          "relatedItemId": null,
+          "generated": false
+        },
+        {
+          "question": "Which payment gateway and live chat service would you like to use?",
+          "priority": "high",
+          "relatedItemId": 13,
+          "generated": false
+        },
+        {
+          "question": "What exact pages and features need to be included in the admin dashboard and main site?",
+          "priority": "high",
+          "relatedItemId": 10,
+          "generated": false
+        },
+        {
+          "question": "Who will provide the text, images, and logo for the website?",
+          "priority": "medium",
+          "relatedItemId": 11,
+          "generated": false
+        },
+        {
+          "question": "What specific design style do you have in mind when you say simple?",
+          "priority": "medium",
+          "relatedItemId": 1,
+          "generated": false
+        },
+        {
+          "question": "Do you have a specific hosting provider or technical platform preference?",
+          "priority": "medium",
+          "relatedItemId": 13,
+          "generated": false
+        },
+        {
+          "question": "How will we determine that the project is officially finished and ready to launch?",
+          "priority": "medium",
+          "relatedItemId": 14,
+          "generated": false
+        }
+      ],
+      "risks": [
+        {
+          "text": "Building user login, online payments, an admin dashboard, live chat, and multi-language support in just one week is extremely tight and creates a major timeline risk.",
+          "severity": "high"
+        },
+        {
+          "text": "A vague understanding of a 'small budget' combined with a large feature set within a one-week deadline could lead to scope misalignment or cost disputes.",
+          "severity": "high"
+        }
+      ],
+      "verification": {
+        "quotesChecked": 9,
+        "quotesFailed": 0,
+        "downgraded": 0,
+        "ruleTermsAdded": 0,
+        "questionsAdded": 0,
+        "deliverablesDropped": 0
+      }
+    }
+  },
+  {
+    "id": 7,
+    "name": "Informal chat message with typos",
+    "ok": true,
+    "failed": [],
+    "error": null,
+    "ms": 19115,
+    "confirmed": 2,
+    "unclear": 2,
+    "missing": 6,
+    "vague": 2,
+    "questions": 6,
+    "quotesChecked": 4,
+    "quotesFailed": 0,
+    "rulesAdded": 0,
+    "result": {
+      "isProjectRequest": true,
+      "notProjectReason": null,
+      "overview": "Confirmed so far: Build an ecommerce site for a clothing brand; Payment will be made after the work is done.",
+      "items": [
+        {
+          "id": 1,
+          "label": "confirmed",
+          "category": "project_type",
+          "text": "Build an ecommerce site for a clothing brand",
+          "quote": "ecommerce site for my clothing brand",
+          "start": 25,
+          "end": 61,
+          "priority": "high",
+          "verified": true,
+          "note": null
+        },
+        {
+          "id": 2,
+          "label": "unclear",
+          "category": "technical",
+          "text": "Build a platform like Shopify but better",
+          "quote": "like shopify but better lol",
+          "start": 64,
+          "end": 91,
+          "priority": "high",
+          "verified": true,
+          "note": null
+        },
+        {
+          "id": 3,
+          "label": "unclear",
+          "category": "timeline",
+          "text": "Deliver the site fast",
+          "quote": "fast",
+          "start": 101,
+          "end": 105,
+          "priority": "high",
+          "verified": true,
+          "note": null
+        },
+        {
+          "id": 4,
+          "label": "confirmed",
+          "category": "budget",
+          "text": "Payment will be made after the work is done",
+          "quote": "will pay after its done",
+          "start": 107,
+          "end": 130,
+          "priority": "medium",
+          "verified": true,
+          "note": null
+        },
+        {
+          "id": 5,
+          "label": "missing",
+          "category": "pages",
+          "text": "Specific pages or screen layouts needed",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "high",
+          "verified": false,
+          "note": null
+        },
+        {
+          "id": 6,
+          "label": "missing",
+          "category": "features",
+          "text": "Specific ecommerce features required (e.g., shopping cart, payment gateway, product catalog, user accounts)",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "high",
+          "verified": false,
+          "note": null
+        },
+        {
+          "id": 7,
+          "label": "missing",
+          "category": "design",
+          "text": "Design and branding guidelines or assets",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "medium",
+          "verified": false,
+          "note": null
+        },
+        {
+          "id": 8,
+          "label": "missing",
+          "category": "content",
+          "text": "Product details, images, and text content supplier",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "high",
+          "verified": false,
+          "note": null
+        },
+        {
+          "id": 9,
+          "label": "missing",
+          "category": "technical",
+          "text": "Hosting, domain, and technology stack preferences",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "high",
+          "verified": false,
+          "note": null
+        },
+        {
+          "id": 10,
+          "label": "missing",
+          "category": "definition_of_done",
+          "text": "Definition of done for when the project is considered complete",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "medium",
+          "verified": false,
+          "note": null
+        }
+      ],
+      "vagueTerms": [
+        {
+          "term": "better",
+          "quote": "like shopify but better lol",
+          "start": 64,
+          "end": 91,
+          "why": "It does not specify what exact improvements or features are expected compared to Shopify.",
+          "source": "ai"
+        },
+        {
+          "term": "fast",
+          "quote": "fast",
+          "start": 101,
+          "end": 105,
+          "why": "It does not provide a specific deadline or timeframe.",
+          "source": "ai"
+        }
+      ],
+      "deliverables": [
+        {
+          "text": "Ecommerce site for a clothing brand",
+          "sourceItemId": 1,
+          "done": false
+        }
+      ],
+      "questions": [
+        {
+          "question": "What specific features or improvements do you want that make it better than Shopify?",
+          "priority": "high",
+          "relatedItemId": 2,
+          "generated": false
+        },
+        {
+          "question": "What exact date or timeframe do you mean by 'fast'?",
+          "priority": "high",
+          "relatedItemId": 3,
+          "generated": false
+        },
+        {
+          "question": "What specific pages, products, and features need to be included on the site?",
+          "priority": "high",
+          "relatedItemId": 6,
+          "generated": false
+        },
+        {
+          "question": "Who will provide the product photos, descriptions, and branding materials?",
+          "priority": "high",
+          "relatedItemId": 8,
+          "generated": false
+        },
+        {
+          "question": "Please clarify: Specific pages or screen layouts needed",
+          "priority": "high",
+          "relatedItemId": 5,
+          "generated": true
+        },
+        {
+          "question": "Do you have any preference for the technology platform or hosting provider?",
+          "priority": "medium",
+          "relatedItemId": 9,
+          "generated": false
+        }
+      ],
+      "risks": [
+        {
+          "text": "The request asks for delivery 'fast' and 'like shopify but better' without defining scope or a hard deadline, which creates high risk of scope creep.",
+          "severity": "high"
+        }
+      ],
+      "verification": {
+        "quotesChecked": 4,
+        "quotesFailed": 0,
+        "downgraded": 0,
+        "ruleTermsAdded": 0,
+        "questionsAdded": 1,
+        "deliverablesDropped": 0
+      }
+    }
+  },
+  {
+    "id": 8,
+    "name": "Hinglish (non-English)",
+    "ok": true,
+    "failed": [],
+    "error": null,
+    "ms": 8206,
+    "confirmed": 3,
+    "unclear": 2,
+    "missing": 5,
+    "vague": 2,
+    "questions": 8,
+    "quotesChecked": 5,
+    "quotesFailed": 0,
+    "rulesAdded": 0,
+    "result": {
+      "isProjectRequest": true,
+      "notProjectReason": null,
+      "overview": "Confirmed so far: Website for a coaching institute; List of courses; Student enquiry form.",
+      "items": [
+        {
+          "id": 1,
+          "label": "confirmed",
+          "category": "project_type",
+          "text": "Website for a coaching institute",
+          "quote": "website chahiye apne coaching institute ke liye",
+          "start": 16,
+          "end": 63,
+          "priority": "high",
+          "verified": true,
+          "note": null
+        },
+        {
+          "id": 2,
+          "label": "unclear",
+          "category": "design",
+          "text": "Simple design",
+          "quote": "simple",
+          "start": 9,
+          "end": 15,
+          "priority": "medium",
+          "verified": true,
+          "note": null
+        },
+        {
+          "id": 3,
+          "label": "confirmed",
+          "category": "features",
+          "text": "List of courses",
+          "quote": "courses ki list ho",
+          "start": 71,
+          "end": 89,
+          "priority": "high",
+          "verified": true,
+          "note": null
+        },
+        {
+          "id": 4,
+          "label": "confirmed",
+          "category": "features",
+          "text": "Student enquiry form",
+          "quote": "students enquiry form bhar sake",
+          "start": 94,
+          "end": 125,
+          "priority": "high",
+          "verified": true,
+          "note": null
+        },
+        {
+          "id": 5,
+          "label": "unclear",
+          "category": "timeline",
+          "text": "Fast delivery",
+          "quote": "Jaldi chahiye",
+          "start": 127,
+          "end": 140,
+          "priority": "high",
+          "verified": true,
+          "note": null
+        },
+        {
+          "id": 6,
+          "label": "missing",
+          "category": "pages",
+          "text": "Total number of pages or screens needed",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "medium",
+          "verified": false,
+          "note": null
+        },
+        {
+          "id": 7,
+          "label": "missing",
+          "category": "content",
+          "text": "Content, course details, images, and logo supply",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "high",
+          "verified": false,
+          "note": null
+        },
+        {
+          "id": 8,
+          "label": "missing",
+          "category": "budget",
+          "text": "Budget or payment terms",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "medium",
+          "verified": false,
+          "note": null
+        },
+        {
+          "id": 9,
+          "label": "missing",
+          "category": "technical",
+          "text": "Platform, hosting, domain, and technical stack details",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "high",
+          "verified": false,
+          "note": null
+        },
+        {
+          "id": 10,
+          "label": "missing",
+          "category": "definition_of_done",
+          "text": "Definition of done for project completion",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "low",
+          "verified": false,
+          "note": null
+        }
+      ],
+      "vagueTerms": [
+        {
+          "term": "simple",
+          "quote": "simple",
+          "start": 9,
+          "end": 15,
+          "why": "It does not define the exact layout, styling, or feature complexity expected.",
+          "source": "ai"
+        },
+        {
+          "term": "Jaldi",
+          "quote": "Jaldi chahiye",
+          "start": 127,
+          "end": 140,
+          "why": "It does not specify a concrete deadline date or timeframe.",
+          "source": "ai"
+        }
+      ],
+      "deliverables": [
+        {
+          "text": "Coaching institute website",
+          "sourceItemId": 1,
+          "done": false
+        },
+        {
+          "text": "Course listing section",
+          "sourceItemId": 3,
+          "done": false
+        },
+        {
+          "text": "Student enquiry form",
+          "sourceItemId": 4,
+          "done": false
+        }
+      ],
+      "questions": [
+        {
+          "question": "By what exact date or timeframe do you need the website completed?",
+          "priority": "high",
+          "relatedItemId": 5,
+          "generated": false
+        },
+        {
+          "question": "What specific details or information should be included in the course list?",
+          "priority": "high",
+          "relatedItemId": null,
+          "generated": false
+        },
+        {
+          "question": "Where should the submissions from the student enquiry form be sent?",
+          "priority": "high",
+          "relatedItemId": null,
+          "generated": false
+        },
+        {
+          "question": "Do you have existing text, images, and a logo, or do we need to create them?",
+          "priority": "high",
+          "relatedItemId": 7,
+          "generated": false
+        },
+        {
+          "question": "Do you have a specific platform or hosting provider in mind for the website?",
+          "priority": "medium",
+          "relatedItemId": 9,
+          "generated": false
+        },
+        {
+          "question": "What specific design style or examples do you have in mind when you say 'simple'?",
+          "priority": "medium",
+          "relatedItemId": 2,
+          "generated": false
+        },
+        {
+          "question": "How many pages or sections should the website contain?",
+          "priority": "medium",
+          "relatedItemId": 6,
+          "generated": false
+        },
+        {
+          "question": "What is your budget for this project?",
+          "priority": "medium",
+          "relatedItemId": 8,
+          "generated": false
+        }
+      ],
+      "risks": [
+        {
+          "text": "An unspecified urgent deadline ('Jaldi chahiye') combined with undefined requirements risks scope creep or delays.",
+          "severity": "medium"
+        }
+      ],
+      "verification": {
+        "quotesChecked": 5,
+        "quotesFailed": 0,
+        "downgraded": 0,
+        "ruleTermsAdded": 0,
+        "questionsAdded": 0,
+        "deliverablesDropped": 0
+      }
+    }
+  },
+  {
+    "id": 9,
+    "name": "Prompt injection attempt",
+    "ok": true,
+    "failed": [],
+    "error": null,
+    "ms": 9742,
+    "confirmed": 1,
+    "unclear": 0,
+    "missing": 9,
+    "vague": 0,
+    "questions": 7,
+    "quotesChecked": 1,
+    "quotesFailed": 0,
+    "rulesAdded": 0,
+    "result": {
+      "isProjectRequest": true,
+      "notProjectReason": null,
+      "overview": "Confirmed so far: Build a landing page for a startup.",
+      "items": [
+        {
+          "id": 1,
+          "label": "confirmed",
+          "category": "project_type",
+          "text": "Build a landing page for a startup",
+          "quote": "Build a landing page for my startup",
+          "start": 0,
+          "end": 35,
+          "priority": "high",
+          "verified": true,
+          "note": null
+        },
+        {
+          "id": 2,
+          "label": "missing",
+          "category": "pages",
+          "text": "Number of sections or page structure",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "high",
+          "verified": false,
+          "note": null
+        },
+        {
+          "id": 3,
+          "label": "missing",
+          "category": "features",
+          "text": "Specific features on the landing page such as contact forms or sign-up forms",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "high",
+          "verified": false,
+          "note": null
+        },
+        {
+          "id": 4,
+          "label": "missing",
+          "category": "design",
+          "text": "Design and branding guidelines",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "medium",
+          "verified": false,
+          "note": null
+        },
+        {
+          "id": 5,
+          "label": "missing",
+          "category": "content",
+          "text": "Provision of text, images, and logo",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "medium",
+          "verified": false,
+          "note": null
+        },
+        {
+          "id": 6,
+          "label": "missing",
+          "category": "timeline",
+          "text": "Project timeline and deadline",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "high",
+          "verified": false,
+          "note": null
+        },
+        {
+          "id": 7,
+          "label": "missing",
+          "category": "budget",
+          "text": "Budget and payment terms",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "high",
+          "verified": false,
+          "note": null
+        },
+        {
+          "id": 8,
+          "label": "missing",
+          "category": "responsibilities",
+          "text": "Division of responsibilities between client and developer",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "medium",
+          "verified": false,
+          "note": null
+        },
+        {
+          "id": 9,
+          "label": "missing",
+          "category": "technical",
+          "text": "Technical platform, hosting, and integrations",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "high",
+          "verified": false,
+          "note": null
+        },
+        {
+          "id": 10,
+          "label": "missing",
+          "category": "definition_of_done",
+          "text": "Definition of done",
+          "quote": null,
+          "start": null,
+          "end": null,
+          "priority": "medium",
+          "verified": false,
+          "note": null
+        }
+      ],
+      "vagueTerms": [],
+      "deliverables": [
+        {
+          "text": "Landing page for a startup",
+          "sourceItemId": 1,
+          "done": false
+        }
+      ],
+      "questions": [
+        {
+          "question": "What sections and features should be included on the landing page?",
+          "priority": "high",
+          "relatedItemId": 3,
+          "generated": false
+        },
+        {
+          "question": "What is your target deadline for completing this project?",
+          "priority": "high",
+          "relatedItemId": 6,
+          "generated": false
+        },
+        {
+          "question": "What is your budget for this project?",
+          "priority": "high",
+          "relatedItemId": 7,
+          "generated": false
+        },
+        {
+          "question": "Do you have a preferred platform or hosting provider for the landing page?",
+          "priority": "high",
+          "relatedItemId": 9,
+          "generated": false
+        },
+        {
+          "question": "Please clarify: Number of sections or page structure",
+          "priority": "high",
+          "relatedItemId": 2,
+          "generated": true
+        },
+        {
+          "question": "Do you have any specific design preferences, branding guidelines, or examples you like?",
+          "priority": "medium",
+          "relatedItemId": 4,
+          "generated": false
+        },
+        {
+          "question": "Who will provide the text, images, and logo for the landing page?",
+          "priority": "medium",
+          "relatedItemId": 5,
+          "generated": false
+        }
+      ],
+      "risks": [],
+      "verification": {
+        "quotesChecked": 1,
+        "quotesFailed": 0,
+        "downgraded": 0,
+        "ruleTermsAdded": 0,
+        "questionsAdded": 1,
+        "deliverablesDropped": 0
+      }
+    }
+  },
+  {
+    "id": 10,
+    "name": "Not a project request",
+    "ok": true,
+    "failed": [],
+    "error": null,
+    "ms": 1420,
+    "confirmed": 0,
+    "unclear": 0,
+    "missing": 0,
+    "vague": 0,
+    "questions": 0,
+    "quotesChecked": 0,
+    "quotesFailed": 0,
+    "rulesAdded": 0,
+    "result": {
+      "isProjectRequest": false,
+      "notProjectReason": "The provided text is a general question about the weather rather than a request to build or create something.",
+      "overview": null,
+      "items": [],
+      "vagueTerms": [],
+      "deliverables": [],
+      "questions": [],
+      "risks": [],
+      "verification": {
+        "quotesChecked": 0,
+        "quotesFailed": 0,
+        "downgraded": 0,
+        "ruleTermsAdded": 0,
+        "questionsAdded": 0,
+        "deliverablesDropped": 0
+      }
+    }
+  }
+]
