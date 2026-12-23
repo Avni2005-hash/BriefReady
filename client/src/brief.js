@@ -52,10 +52,29 @@ export function buildBrief(analysis) {
     ],
   });
 
+    // The checklist and the questions come from the verified analysis
+  const itemText = new Map(analysis.items.map((i) => [i.id, i.text]));
+
+  const deliverables = analysis.deliverables.map((d) => ({
+    id: uid(),
+    text: d.text,
+    done: false,
+    sourceItemId: d.sourceItemId,
+  }));
+
+  const questions = analysis.questions.map((q) => ({
+    id: uid(),
+    text: q.question,
+    priority: q.priority,
+    about: itemText.get(q.relatedItemId) || null,
+  }));
+
   return {
     title: "Project brief",
     overview: { text: analysis.overview || "", tbc: !analysis.overview },
     sections,
+    deliverables,
+    questions,
   };
 }
 
@@ -65,3 +84,24 @@ export function countOpen(brief) {
 }
 
 export const visibleLines = (lines) => lines.filter((l) => l.text.trim() || l.tbc);
+
+const PRIORITY_RANK = { high: 0, medium: 1, low: 2 };
+
+// Put the most important questions first (the sort keeps the order of equal ones)
+export const sortByPriority = (questions) =>
+  [...questions].sort((a, b) => PRIORITY_RANK[a.priority] - PRIORITY_RANK[b.priority]);
+
+// The message the user pastes into chat or email
+export function questionsToText(questions) {
+  const lines = questions
+    .filter((q) => q.text.trim())
+    .map((q, i) => `${i + 1}. ${q.text.trim()}`);
+  if (lines.length === 0) return "";
+  return [
+    "Hi! Before I start, I have a few questions about your project:",
+    "",
+    ...lines,
+    "",
+    "Thank you!",
+  ].join("\n");
+}

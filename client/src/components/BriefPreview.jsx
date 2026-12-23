@@ -19,6 +19,8 @@ function Line({ tbc, text }) {
 export default function BriefPreview({ brief, onEdit }) {
   const open = countOpen(brief);
   const overview = visibleLines([brief.overview]);
+  const deliverables = brief.deliverables.filter((d) => d.text.trim());
+  const questions = brief.questions.filter((q) => q.text.trim());
   const sections = brief.sections
     .map((s) => ({ ...s, shown: visibleLines(s.lines) }))
     .filter((s) => s.shown.length > 0);
@@ -74,6 +76,39 @@ export default function BriefPreview({ brief, onEdit }) {
             </ul>
           </section>
         ))}
+                {deliverables.length > 0 && (
+          <section className="mt-6">
+            <h2 className="border-b border-slate-200 pb-1 text-lg font-semibold text-slate-900">
+              Deliverables checklist
+            </h2>
+            <ul className="mt-2 space-y-1">
+              {deliverables.map((d) => (
+                <li key={d.id} className="flex items-start gap-2 text-sm leading-7 text-slate-900">
+                  <span
+                    aria-label={d.done ? "Done" : "Not done"}
+                    className="mt-1.5 flex h-4 w-4 shrink-0 items-center justify-center rounded border border-slate-400 text-xs leading-none text-green-700"
+                  >
+                    {d.done ? "\u2713" : ""}
+                  </span>
+                  <span className={d.done ? "text-slate-500 line-through" : ""}>{d.text.trim()}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {questions.length > 0 && (
+          <section className="mt-6">
+            <h2 className="border-b border-slate-200 pb-1 text-lg font-semibold text-slate-900">
+              Questions for the client
+            </h2>
+            <ol className="mt-2 list-decimal space-y-1 pl-6 text-sm leading-7 text-slate-900">
+              {questions.map((q) => (
+                <li key={q.id}>{q.text.trim()}</li>
+              ))}
+            </ol>
+          </section>
+        )}
       </article>
     </div>
   );

@@ -1,29 +1,5 @@
-import { useLayoutEffect, useRef } from "react";
 import { uid, countOpen } from "../brief";
-
-// A text box that grows with its content, so long lines are never cut off
-function AutoTextarea({ value, onChange, placeholder }) {
-  const ref = useRef(null);
-
-  useLayoutEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    el.style.height = "auto";
-    el.style.height = `${el.scrollHeight}px`;
-  }, [value]);
-
-  return (
-    <textarea
-      ref={ref}
-      rows={1}
-      value={value}
-      onChange={(e) => onChange(e.target.value)}
-      placeholder={placeholder}
-      className="w-full resize-none overflow-hidden bg-transparent text-sm leading-7 text-slate-900 outline-none placeholder:text-amber-700/70"
-    />
-  );
-}
-
+import AutoTextarea from "./AutoTextarea";
 // One line of the brief: status chip, editable text, remove button
 function LineRow({ tbc, onToggle, value, onChange, onRemove, placeholder }) {
   return (
