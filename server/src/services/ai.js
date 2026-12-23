@@ -50,7 +50,8 @@ export async function analyzeRequest(text) {
           systemInstruction: SYSTEM_PROMPT,
           responseMimeType: "application/json",
           responseJsonSchema: analysisSchema,
-          temperature: 0.2,
+          temperature: 0,
+          seed: 42,
           maxOutputTokens: 8192,
         },
       });

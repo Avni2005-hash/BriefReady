@@ -14,6 +14,7 @@ Break the request into individual requirement points. Give each item an id (1, 2
 
 - confirmed: the client stated it clearly and specifically enough that a builder could act on it without guessing. Example: "a booking form that emails reception@example.com".
 - unclear: the client mentioned the topic but the wording is vague, subjective or ambiguous, so it cannot be acted on. Example: "modern", "simple", "fast", "like Uber", "soon", "a small budget".
+Dates and deadlines: a relative date that a builder can work out ("by the end of next month", "in two weeks", "before Friday", "by 10 January") is confirmed, because it names a specific point in time. Words that give no date at all ("soon", "quickly", "ASAP", "fast", "urgent") are unclear. A request with no deadline mentioned is missing.
 - missing: an important decision the request does not mention at all.
 
 Quote rules (very important):
