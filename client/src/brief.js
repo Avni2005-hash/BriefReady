@@ -105,3 +105,69 @@ export function questionsToText(questions) {
     "Thank you!",
   ].join("\n");
 }
+const oneLine = (s) => s.replace(/\s+/g, " ").trim();
+
+// Turn the brief into Markdown text. Used for copying and for the .md download.
+export function briefToMarkdown(brief, original = "") {
+  const out = [];
+  const open = countOpen(brief);
+
+  out.push(`# ${oneLine(brief.title) || "Project brief"}`, "");
+  out.push(
+    open
+      ? `> ${open} ${open === 1 ? "point is" : "points are"} still to be confirmed with the client.`
+      : "> Everything in this brief is confirmed.",
+    ""
+  );
+
+  const line = (l) => {
+    const t = oneLine(l.text);
+    if (l.tbc) return t ? `- **To be confirmed:** ${t}` : "- **To be confirmed**";
+    return `- ${t}`;
+  };
+
+  const overview = visibleLines([brief.overview]);
+  if (overview.length) out.push("## Project overview", "", ...overview.map(line), "");
+
+  for (const s of brief.sections) {
+    const shown = visibleLines(s.lines);
+    if (!shown.length) continue;
+    out.push(`## ${s.title}`, "", ...shown.map(line), "");
+  }
+
+  const deliverables = brief.deliverables.filter((d) => d.text.trim());
+  if (deliverables.length) {
+    out.push(
+      "## Deliverables checklist",
+      "",
+      ...deliverables.map((d) => `- [${d.done ? "x" : " "}] ${oneLine(d.text)}`),
+      ""
+    );
+  }
+
+  const questions = brief.questions.filter((q) => q.text.trim());
+  if (questions.length) {
+    out.push(
+      "## Questions for the client",
+      "",
+      ...questions.map((q, i) => `${i + 1}. ${oneLine(q.text)}`),
+      ""
+    );
+  }
+
+  if (original.trim()) {
+    out.push(
+      "## Original client request",
+      "",
+      ...original.trim().split(/\r?\n/).map((l) => `> ${l}`),
+      ""
+    );
+  }
+
+  out.push(
+    "---",
+    "*Draft prepared with BriefReady from the client's request. Items marked To be confirmed have not been agreed.*",
+    ""
+  );
+  return out.join("\n");
+}

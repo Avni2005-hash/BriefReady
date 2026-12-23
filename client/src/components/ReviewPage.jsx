@@ -40,7 +40,7 @@ export default function ReviewPage({ original, analysis, onBack }) {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-6">
-      <header className="mb-5 flex flex-wrap items-center justify-between gap-3">
+      <header className="mb-5 flex flex-wrap items-center justify-between gap-3 print:hidden">
         <div>
           <h1 className="text-2xl font-bold text-indigo-700">BriefReady</h1>
           <p className="text-sm text-slate-600">Review of the client's request</p>
@@ -54,7 +54,7 @@ export default function ReviewPage({ original, analysis, onBack }) {
         </button>
       </header>
 
-      <div className="mb-5 flex flex-wrap gap-2" role="tablist" aria-label="Sections">
+      <div className="mb-5 flex flex-wrap gap-2 print:hidden" role="tablist" aria-label="Sections">
         {TABS.map((t) => (
           <button
             key={t.id}
@@ -129,8 +129,8 @@ export default function ReviewPage({ original, analysis, onBack }) {
           <QuestionsEditor brief={brief} setBrief={setBrief} />
         </div>
       )}
-       {tab === "preview" && (
-        <BriefPreview brief={brief} onEdit={() => setTab("brief")} />
+      {tab === "preview" && (
+        <BriefPreview brief={brief} original={original} onEdit={() => setTab("brief")} />
       )}
     </div>
   );
