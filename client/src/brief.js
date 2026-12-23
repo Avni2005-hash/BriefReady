@@ -63,3 +63,5 @@ export function countOpen(brief) {
   const lines = brief.sections.flatMap((s) => s.lines);
   return lines.filter((l) => l.tbc).length + (brief.overview.tbc ? 1 : 0);
 }
+
+export const visibleLines = (lines) => lines.filter((l) => l.text.trim() || l.tbc);

@@ -4,6 +4,7 @@ import ItemsPanel from "./ItemsPanel";
 import BriefEditor from "./BriefEditor";
 import { buildBrief, countOpen } from "../brief";
 import { BADGE, LABEL } from "../constants";
+import BriefPreview from "./BriefPreview";
 
 export default function ReviewPage({ original, analysis, onBack }) {
   const [tab, setTab] = useState("review");
@@ -31,6 +32,7 @@ export default function ReviewPage({ original, analysis, onBack }) {
   const TABS = [
     { id: "review", label: "Review" },
     { id: "brief", label: `Brief (${countOpen(brief)} to confirm)` },
+    { id: "preview", label: "Final brief" },
   ];
 
   return (
@@ -118,6 +120,9 @@ export default function ReviewPage({ original, analysis, onBack }) {
       )}
 
       {tab === "brief" && <BriefEditor brief={brief} setBrief={setBrief} onReset={resetBrief} />}
+       {tab === "preview" && (
+        <BriefPreview brief={brief} onEdit={() => setTab("brief")} />
+      )}
     </div>
   );
 }
