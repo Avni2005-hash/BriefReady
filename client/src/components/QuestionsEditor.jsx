@@ -28,7 +28,7 @@ export default function QuestionsEditor({ brief, setBrief }) {
       ...b,
       questions: [
         ...b.questions,
-        { id: uid(), text: "", priority: "medium", suggestion: "", answer: "", topic: "" },
+        { id: uid(), text: "", priority: "medium", suggestion: "", answer: "", category: "", topic: "" },
       ],
     }));
 
@@ -188,7 +188,14 @@ export default function QuestionsEditor({ brief, setBrief }) {
 
                   <button
                     type="button"
-                    onClick={() => remove(q.id)}
+                                        onClick={() => {
+                      if (
+                        !q.text.trim() ||
+                        window.confirm("Remove this question? That point will no longer be listed as still to be confirmed.")
+                      ) {
+                        remove(q.id);
+                      }
+                    }}
                     className="rounded px-2 py-1 text-xs text-slate-500 hover:bg-slate-100 hover:text-red-600"
                   >
                     Remove

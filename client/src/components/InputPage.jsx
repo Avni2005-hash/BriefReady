@@ -50,7 +50,7 @@ export default function InputPage({ onResult }) {
     if ((e.ctrlKey || e.metaKey) && e.key === "Enter") handleAnalyze();
   }
 
-  function useSample(sampleText) {
+  function fillSample(sampleText) {
     setText(sampleText);
     setError("");
     setNotProject("");
@@ -96,7 +96,7 @@ export default function InputPage({ onResult }) {
               <button
                 key={s.label}
                 type="button"
-                onClick={() => useSample(s.text)}
+                onClick={() => fillSample(s.text)}
                 disabled={loading}
                 className="rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-sm text-indigo-700 hover:bg-indigo-100 disabled:opacity-50"
               >
@@ -131,7 +131,9 @@ export default function InputPage({ onResult }) {
           {loading && (
             <p className="text-sm text-slate-600" aria-live="polite">
               <span className="mr-2 inline-block h-3 w-3 animate-spin rounded-full border-2 border-indigo-600 border-t-transparent align-middle" />
-              Reading the request ({seconds}s). This usually takes 5 to 20 seconds.
+                            {seconds < 20
+                ? `Reading the request (${seconds}s). This usually takes 5 to 20 seconds.`
+                : `Still working (${seconds}s). If the server was asleep, the first request can take up to a minute.`}
             </p>
           )}
         </div>

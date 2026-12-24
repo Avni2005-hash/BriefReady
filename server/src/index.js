@@ -28,7 +28,7 @@ app.use(
   "/api",
   rateLimit({
     windowMs: 15 * 60 * 1000, // 15 minutes
-    limit: 30, // 30 requests per visitor per window
+    limit: 120, // 30 requests per visitor per window
     standardHeaders: "draft-7",
     legacyHeaders: false,
     message: { error: "Too many requests. Please wait a few minutes and try again." },

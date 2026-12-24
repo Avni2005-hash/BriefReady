@@ -1,15 +1,24 @@
 import { useState } from "react";
-import { countOpen, briefToMarkdown } from "../brief";
+import { countOpen, briefToMarkdown, overviewLines, deliverableLines } from "../brief";
 import { copyText } from "../clipboard";
 import { downloadTextFile, fileSlug } from "../download";
 
 const H2 = "border-b border-slate-200 pb-1 text-lg font-semibold text-slate-900";
 
+function Proposed() {
+  return (
+    <span className="ml-2 rounded bg-sky-100 px-1.5 py-0.5 text-xs font-semibold text-sky-800 no-underline">
+      Proposed
+    </span>
+  );
+}
+
 export default function BriefPreview({ brief, original, onEdit }) {
   const [message, setMessage] = useState("");
 
   const open = countOpen(brief);
-  const requirements = brief.requirements.filter((r) => r.text.trim());
+  const overview = overviewLines(brief).filter((r) => r.text.trim());
+  const deliverables = deliverableLines(brief).filter((r) => r.text.trim());
   const questions = brief.questions.filter((q) => q.text.trim());
 
   function say(text) {
@@ -91,12 +100,31 @@ export default function BriefPreview({ brief, original, onEdit }) {
         </p>
 
         <section className="mt-6 break-inside-avoid">
-          <h2 className={H2}>Project overview and deliverables</h2>
-          {requirements.length === 0 ? (
+          <h2 className={H2}>Project overview</h2>
+          {overview.length === 0 ? (
             <p className="mt-2 text-sm text-slate-600">Nothing has been confirmed yet.</p>
           ) : (
             <ul className="mt-2 space-y-1">
-              {requirements.map((r) => (
+              {overview.map((r) => (
+                <li key={r.id} className="flex items-start gap-2 text-sm leading-7 text-slate-900">
+                  <span className="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400" />
+                  <span>
+                    {r.text.trim()}
+                    {r.origin === "suggestion" && <Proposed />}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+
+        <section className="mt-6 break-inside-avoid">
+          <h2 className={H2}>Deliverables checklist</h2>
+          {deliverables.length === 0 ? (
+            <p className="mt-2 text-sm text-slate-600">No deliverables have been confirmed yet.</p>
+          ) : (
+            <ul className="mt-2 space-y-1">
+              {deliverables.map((r) => (
                 <li key={r.id} className="flex items-start gap-2 text-sm leading-7 text-slate-900">
                   <span
                     role="img"
@@ -107,11 +135,7 @@ export default function BriefPreview({ brief, original, onEdit }) {
                   </span>
                   <span className={r.done ? "text-slate-500 line-through" : ""}>
                     {r.text.trim()}
-                    {r.origin === "suggestion" && (
-                      <span className="ml-2 rounded bg-sky-100 px-1.5 py-0.5 text-xs font-semibold text-sky-800 no-underline">
-                        Proposed
-                      </span>
-                    )}
+                    {r.origin === "suggestion" && <Proposed />}
                   </span>
                 </li>
               ))}

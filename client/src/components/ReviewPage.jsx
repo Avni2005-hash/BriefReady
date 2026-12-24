@@ -1,15 +1,32 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import OriginalText from "./OriginalText";
 import ItemsPanel from "./ItemsPanel";
 import BriefEditor from "./BriefEditor";
-import { buildBrief, countOpen } from "../brief";
+import { buildBrief, countOpen, BRIEF_VERSION } from "../brief";
 import { BADGE, LABEL } from "../constants";
 import BriefPreview from "./BriefPreview";
 
 export default function ReviewPage({ original, analysis, onBack }) {
   const [tab, setTab] = useState("review");
   const [activeId, setActiveId] = useState(null);
-  const [brief, setBrief] = useState(() => buildBrief(analysis));
+    const [brief, setBrief] = useState(() => {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem("briefready:brief") || "null");
+            if (saved && saved.original === original && saved.brief?.v === BRIEF_VERSION) return saved.brief;
+    } catch {
+      // ignore unreadable saved data
+    }
+    return buildBrief(analysis);
+  });
+
+  // Keep edits when the page is refreshed
+  useEffect(() => {
+    try {
+      sessionStorage.setItem("briefready:brief", JSON.stringify({ original, brief }));
+    } catch {
+      // storage blocked or full
+    }
+  }, [original, brief]);
   const { items, vagueTerms, risks } = analysis;
 
   const count = (label) => items.filter((i) => i.label === label).length;
@@ -44,7 +61,9 @@ export default function ReviewPage({ original, analysis, onBack }) {
         </div>
         <button
           type="button"
-          onClick={onBack}
+                    onClick={() => {
+            if (window.confirm("Leave this review? Your edits will be lost.")) onBack();
+          }}
           className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
         >
           Analyse another request

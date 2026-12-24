@@ -1,4 +1,4 @@
-import { uid, countOpen, undoAnswer } from "../brief";
+import { uid, countOpen, undoAnswer, overviewLines, deliverableLines } from "../brief";
 import AutoTextarea from "./AutoTextarea";
 import QuestionsEditor from "./QuestionsEditor";
 
@@ -7,8 +7,68 @@ const TAG = {
   suggestion: { label: "Proposed", cls: "bg-sky-100 text-sky-800" },
 };
 
+// One confirmed line. Overview lines have no tick box, deliverable lines do.
+function ReqRow({ r, index, showTick, onText, onTick, onMove, moveLabel, onUndo, onRemove }) {
+  return (
+    <li
+      className={`grid items-start gap-3 rounded-lg border-l-4 border-green-500 bg-green-50 p-3 ${
+        showTick ? "grid-cols-[1.75rem_1fr_1.75rem]" : "grid-cols-[1fr_1.75rem]"
+      }`}
+    >
+      {showTick && (
+        <span className="flex h-7 items-center justify-center">
+          <input
+            type="checkbox"
+            checked={r.done}
+            onChange={(e) => onTick(e.target.checked)}
+            aria-label={`Mark deliverable ${index + 1} as delivered`}
+            className="h-4 w-4 cursor-pointer accent-indigo-600"
+          />
+        </span>
+      )}
+
+      <div className="min-w-0">
+        <AutoTextarea
+          value={r.text}
+          onChange={onText}
+          placeholder={showTick ? "Describe the deliverable" : "Write a requirement"}
+          textClass={showTick && r.done ? "text-slate-400 line-through" : "text-slate-900"}
+          label={`${showTick ? "Deliverable" : "Overview line"} ${index + 1}`}
+        />
+        <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+          {r.origin !== "request" && (
+            <span className={`rounded px-1.5 py-0.5 font-semibold ${TAG[r.origin].cls}`}>
+              {TAG[r.origin].label}
+            </span>
+          )}
+          <button type="button" onClick={onMove} className="text-slate-500 underline hover:text-indigo-700">
+            {moveLabel}
+          </button>
+          {r.fromQuestion && (
+            <button type="button" onClick={onUndo} className="text-slate-500 underline hover:text-indigo-700">
+              Move back to questions
+            </button>
+          )}
+        </p>
+      </div>
+
+      <button
+        type="button"
+        onClick={onRemove}
+        aria-label="Remove this line"
+        className="flex h-7 w-7 items-center justify-center rounded text-lg text-slate-500 hover:bg-white hover:text-red-600"
+      >
+        ×
+      </button>
+    </li>
+  );
+}
+
 export default function BriefEditor({ brief, setBrief, onReset }) {
   const open = countOpen(brief);
+  const overview = overviewLines(brief);
+  const deliverables = deliverableLines(brief);
+  const ticked = deliverables.filter((d) => d.done).length;
 
   const setTitle = (title) => setBrief((b) => ({ ...b, title }));
 
@@ -22,13 +82,17 @@ export default function BriefEditor({ brief, setBrief, onReset }) {
   const editText = (r, text) =>
     updateReq(r.id, { text, origin: r.origin === "suggestion" ? "answer" : r.origin });
 
+  // Move a line between the overview and the deliverables
+  const moveReq = (r) =>
+    updateReq(r.id, { kind: r.kind === "overview" ? "deliverable" : "overview", done: false });
+
   const removeReq = (id) =>
     setBrief((b) => ({ ...b, requirements: b.requirements.filter((r) => r.id !== id) }));
 
-  const addReq = () =>
+  const addReq = (kind) =>
     setBrief((b) => ({
       ...b,
-      requirements: [...b.requirements, { id: uid(), text: "", done: false, origin: "answer" }],
+      requirements: [...b.requirements, { id: uid(), text: "", kind, done: false, origin: "answer" }],
     }));
 
   return (
@@ -56,8 +120,8 @@ export default function BriefEditor({ brief, setBrief, onReset }) {
         </div>
 
         <p className="mt-3 text-sm text-slate-600">
-          The overview holds only what the client said, plus the answers you add. Anything
-          still open is listed under <strong>To be confirmed</strong>.
+          Everything in the overview and the deliverables was confirmed by the client, plus
+          the answers you add. Anything still open is listed under <strong>To be confirmed</strong>.
         </p>
 
         <p
@@ -71,81 +135,91 @@ export default function BriefEditor({ brief, setBrief, onReset }) {
         </p>
       </div>
 
+      {/* Overview */}
       <section className="mt-5 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-        <h2 className="text-lg font-semibold text-slate-900">Project overview and deliverables</h2>
+        <h2 className="text-lg font-semibold text-slate-900">Project overview</h2>
         <p className="mt-1 text-sm text-slate-600">
-          Everything here is confirmed. Each line is also a deliverable: tick it when it is
-          delivered. A <span className="rounded bg-sky-100 px-1 font-semibold text-sky-800">Proposed</span>{" "}
-          tag marks a suggestion you accepted, so agree it with the client before work starts.
+          What the project is and the conditions around it: design, content, responsibilities,
+          timeline, budget and technical details. A{" "}
+          <span className="rounded bg-sky-100 px-1 font-semibold text-sky-800">Proposed</span> tag
+          marks a suggestion you accepted, so agree it with the client before work starts.
         </p>
 
-        {brief.requirements.length === 0 && (
+        {overview.length === 0 && (
           <p className="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-900">
-            Nothing was clear enough to confirm yet. Answer the questions below and your
-            answers will appear here.
+            Nothing here is confirmed yet. Answer the questions below and the answers will appear here.
           </p>
         )}
 
         <ul className="mt-3 space-y-2">
-          {brief.requirements.map((r, i) => (
-            <li
+          {overview.map((r, i) => (
+            <ReqRow
               key={r.id}
-              className="grid grid-cols-[1.75rem_1fr_1.75rem] items-start gap-3 rounded-lg border-l-4 border-green-500 bg-green-50 p-3"
-            >
-              <span className="flex h-7 items-center justify-center">
-                <input
-                  type="checkbox"
-                  checked={r.done}
-                  onChange={(e) => updateReq(r.id, { done: e.target.checked })}
-                  aria-label={`Mark line ${i + 1} as delivered`}
-                  className="h-4 w-4 cursor-pointer accent-indigo-600"
-                />
-              </span>
-
-              <div className="min-w-0">
-                <AutoTextarea
-                  value={r.text}
-                  onChange={(text) => editText(r, text)}
-                  placeholder="Write a requirement"
-                  textClass={r.done ? "text-slate-400 line-through" : "text-slate-900"}
-                  label={`Requirement ${i + 1}`}
-                />
-                {r.origin !== "request" && (
-                  <p className="mt-1 flex flex-wrap items-center gap-2 text-xs">
-                    <span className={`rounded px-1.5 py-0.5 font-semibold ${TAG[r.origin].cls}`}>
-                      {TAG[r.origin].label}
-                    </span>
-                    {r.fromQuestion && (
-                      <button
-                        type="button"
-                        onClick={() => setBrief((b) => undoAnswer(b, r.id))}
-                        className="text-slate-500 underline hover:text-indigo-700"
-                      >
-                        Move back to questions
-                      </button>
-                    )}
-                  </p>
-                )}
-              </div>
-
-              <button
-                type="button"
-                onClick={() => removeReq(r.id)}
-                aria-label={`Remove line ${i + 1}`}
-                className="flex h-7 w-7 items-center justify-center rounded text-lg text-slate-500 hover:bg-white hover:text-red-600"
-              >
-                ×
-              </button>
-            </li>
+              r={r}
+              index={i}
+              showTick={false}
+              onText={(text) => editText(r, text)}
+              onMove={() => moveReq(r)}
+              moveLabel="Move to deliverables"
+              onUndo={() => setBrief((b) => undoAnswer(b, r.id))}
+              onRemove={() => removeReq(r.id)}
+            />
           ))}
         </ul>
 
         <button
           type="button"
-          onClick={addReq}
+          onClick={() => addReq("overview")}
           className="mt-3 rounded-lg border border-dashed border-slate-300 px-3 py-1.5 text-sm text-slate-600 hover:bg-slate-50"
         >
-          + Add a line
+          + Add an overview line
+        </button>
+      </section>
+
+      {/* Deliverables */}
+      <section className="mt-5 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-lg font-semibold text-slate-900">Deliverables checklist</h2>
+          {deliverables.length > 0 && (
+            <span className="text-sm text-slate-500">
+              {ticked} of {deliverables.length} delivered
+            </span>
+          )}
+        </div>
+        <p className="mt-1 text-sm text-slate-600">
+          The things to be built or delivered, as the client confirmed them. Tick each one when it is delivered.
+        </p>
+
+        {deliverables.length === 0 && (
+          <p className="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-900">
+            No deliverable was clear enough to confirm yet. Answer the questions about pages and
+            features below, or add one yourself.
+          </p>
+        )}
+
+        <ul className="mt-3 space-y-2">
+          {deliverables.map((r, i) => (
+            <ReqRow
+              key={r.id}
+              r={r}
+              index={i}
+              showTick
+              onText={(text) => editText(r, text)}
+              onTick={(done) => updateReq(r.id, { done })}
+              onMove={() => moveReq(r)}
+              moveLabel="Move to overview"
+              onUndo={() => setBrief((b) => undoAnswer(b, r.id))}
+              onRemove={() => removeReq(r.id)}
+            />
+          ))}
+        </ul>
+
+        <button
+          type="button"
+          onClick={() => addReq("deliverable")}
+          className="mt-3 rounded-lg border border-dashed border-slate-300 px-3 py-1.5 text-sm text-slate-600 hover:bg-slate-50"
+        >
+          + Add a deliverable
         </button>
       </section>
 

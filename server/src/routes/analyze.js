@@ -12,7 +12,7 @@ const MAX_LENGTH = 5000;
 // Stricter limit for the endpoint that costs money
 const analyzeLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  limit: 20,
+  limit: 40,
   standardHeaders: "draft-7",
   legacyHeaders: false,
   message: { error: "You have reached the analysis limit. Please wait a few minutes and try again." },

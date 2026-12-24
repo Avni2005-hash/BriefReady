@@ -1,6 +1,6 @@
 import { CATEGORY_LABEL } from "./constants";
 
-// The order confirmed requirements appear in the overview
+// The order confirmed requirements appear in
 const ORDER = [
   "project_type",
   "pages",
@@ -15,9 +15,15 @@ const ORDER = [
   "other",
 ];
 
-// Unique id for every line and question, so React can track them while they are edited
-let counter = 0;
-export const uid = () => `l${++counter}`;
+// Categories that count as deliverables (things to be built). Everything else is overview.
+// To change what counts as a deliverable, edit this list.
+const DELIVERABLE_CATEGORIES = new Set(["pages", "features"]);
+export const kindOf = (category) =>
+  DELIVERABLE_CATEGORIES.has(category) ? "deliverable" : "overview";
+
+// Random ids, so restored lines never clash with new ones
+export const uid = () =>
+  `l${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
 
 const oneLine = (s) => String(s ?? "").replace(/\s+/g, " ").trim();
 const rank = (cat) => {
@@ -25,14 +31,23 @@ const rank = (cat) => {
   return i === -1 ? ORDER.length : i;
 };
 
+// Bump this whenever the shape of the brief changes, so old saved copies are ignored
+export const BRIEF_VERSION = 2;
+
 export function buildBrief(analysis) {
   const itemById = new Map(analysis.items.map((i) => [i.id, i]));
 
-  // Confirmed items become the project overview (and the deliverables checklist)
+  // Confirmed items, split into deliverables and overview
   const requirements = analysis.items
     .filter((i) => i.label === "confirmed")
     .sort((a, b) => rank(a.category) - rank(b.category))
-    .map((i) => ({ id: uid(), text: i.text, done: false, origin: "request" }));
+    .map((i) => ({
+      id: uid(),
+      text: i.text,
+      kind: kindOf(i.category),
+      done: false,
+      origin: "request",
+    }));
 
   // Everything unclear or missing is a question, with a suggested answer where one exists
   const questions = analysis.questions.map((q) => {
@@ -43,23 +58,27 @@ export function buildBrief(analysis) {
       priority: q.priority,
       suggestion: q.suggestion || "",
       answer: "",
+      category: item ? item.category : "",
       topic: item ? CATEGORY_LABEL[item.category] : "",
     };
   });
 
-  return { title: "Project brief", requirements, questions };
+  return { v: BRIEF_VERSION, title: "Project brief", requirements, questions };
 }
+
+export const overviewLines = (brief) => brief.requirements.filter((r) => r.kind === "overview");
+export const deliverableLines = (brief) => brief.requirements.filter((r) => r.kind === "deliverable");
 
 // Number of points still to be confirmed
 export const countOpen = (brief) => brief.questions.filter((q) => q.text.trim()).length;
 
-// The sentence that goes into the overview when a question is answered
+// The sentence that goes into the brief when a question is answered
 function answerToRequirement(q, answer) {
   const topic = q.topic || oneLine(q.text).replace(/[?.!\s]+$/, "");
   return `${topic}: ${answer}`;
 }
 
-// Move an answered question into the overview
+// Move an answered question into the overview or the deliverables
 export function confirmQuestion(brief, id) {
   const q = brief.questions.find((x) => x.id === id);
   if (!q || !q.answer.trim()) return brief;
@@ -72,10 +91,18 @@ export function confirmQuestion(brief, id) {
       {
         id: uid(),
         text: answerToRequirement(q, answer),
+        kind: kindOf(q.category),
         done: false,
         origin: sug && answer === sug ? "suggestion" : "answer",
         answer: q.answer,
-        fromQuestion: { id: q.id, text: q.text, priority: q.priority, suggestion: q.suggestion, topic: q.topic },
+        fromQuestion: {
+          id: q.id,
+          text: q.text,
+          priority: q.priority,
+          suggestion: q.suggestion,
+          category: q.category,
+          topic: q.topic,
+        },
       },
     ],
     questions: brief.questions.filter((x) => x.id !== id),
@@ -121,8 +148,10 @@ export function questionsToText(questions, withSuggestions = true) {
 export function briefToMarkdown(brief, original = "") {
   const out = [];
   const open = countOpen(brief);
-  const reqs = brief.requirements.filter((r) => r.text.trim());
+  const overview = overviewLines(brief).filter((r) => r.text.trim());
+  const deliverables = deliverableLines(brief).filter((r) => r.text.trim());
   const questions = brief.questions.filter((q) => q.text.trim());
+  const proposed = (r) => (r.origin === "suggestion" ? " *(proposed, to be agreed)*" : "");
 
   out.push(`# ${oneLine(brief.title) || "Project brief"}`, "");
   out.push(
@@ -132,17 +161,20 @@ export function briefToMarkdown(brief, original = "") {
     ""
   );
 
-  out.push("## Project overview and deliverables", "");
-  if (reqs.length) {
-    out.push(
-      ...reqs.map(
-        (r) =>
-          `- [${r.done ? "x" : " "}] ${oneLine(r.text)}${r.origin === "suggestion" ? " *(proposed, to be agreed)*" : ""}`
-      )
-    );
-  } else {
-    out.push("Nothing has been confirmed yet.");
-  }
+  out.push("## Project overview", "");
+  out.push(
+    ...(overview.length
+      ? overview.map((r) => `- ${oneLine(r.text)}${proposed(r)}`)
+      : ["Nothing has been confirmed yet."])
+  );
+  out.push("");
+
+  out.push("## Deliverables checklist", "");
+  out.push(
+    ...(deliverables.length
+      ? deliverables.map((r) => `- [${r.done ? "x" : " "}] ${oneLine(r.text)}${proposed(r)}`)
+      : ["No deliverables have been confirmed yet."])
+  );
   out.push("");
 
   if (questions.length) {
