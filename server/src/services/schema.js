@@ -100,19 +100,24 @@ export const analysisSchema = {
         },
       },
     },
-    questions: {
+       questions: {
       type: "array",
-      description: "Questions to send to the client, most important first.",
+      description: "One question for every unclear and missing item, most important first.",
       items: {
         type: "object",
         additionalProperties: false,
-        required: ["question", "priority", "relatedItemId"],
+        required: ["question", "priority", "relatedItemId", "suggestion"],
         properties: {
           question: { type: "string" },
           priority: { type: "string", enum: PRIORITIES },
           relatedItemId: {
             type: ["integer", "null"],
             description: "id of the unclear or missing item this clarifies.",
+          },
+          suggestion: {
+            type: ["string", "null"],
+            description:
+              "A short proposed answer the team could offer the client, or null if it would be a guess about the client's own facts.",
           },
         },
       },

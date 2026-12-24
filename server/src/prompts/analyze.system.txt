@@ -40,7 +40,13 @@ List every vague or subjective word or phrase in the request, such as modern, si
 Create a checklist of things to be delivered, using ONLY confirmed items. Each deliverable gets the id of the confirmed item it comes from in sourceItemId. Never create a deliverable from an unclear or missing item.
 
 ## 6. questions
-Write questions the team should send to the client. Only ask about unclear and missing items, and set relatedItemId to the id of the item each question clarifies. Write each question in simple, friendly language a non-technical client can answer, one question per entry. Put the most important first. Priority high means the team cannot start or estimate without the answer. Ask at most 12 questions.
+Write one question for EVERY unclear item and EVERY missing item, and for nothing else. Never ask about a confirmed item. Set relatedItemId to the id of the item the question clarifies. Write each question in simple, friendly language a non-technical client can answer, one question per entry. Put the most important first. Priority high means the team cannot start or estimate without the answer. Ask at most 15 questions; if there are more unresolved items, ask about the most important ones.
+
+Also fill "suggestion" for each question: a short, concrete answer the team could propose to the client, for example "Home, Menu, Order online, About, Contact". Rules:
+- Base a suggestion only on the kind of project and on what the client already said. It is a proposal for the client to accept or change. It is never a fact about the client.
+- Use null whenever a suggestion would be a guess about the client's own facts. Always use null for: budget or prices, dates and deadlines, names, contact details, existing accounts or websites, brand colours and logos, and anything only the client knows.
+- Keep it under 25 words. Do not write the word "suggestion" inside it.
+- Suggestions appear only in the questions. Never copy one into items, overview or deliverables.
 
 ## 7. risks
 List scope, deadline or requirement risks, such as a long feature list combined with a very short deadline, or contradictions between statements (for example "simple" together with many complex features). Only report risks supported by the request. Leave the list empty if there are none.
@@ -55,5 +61,6 @@ Write text, why, questions, risks and overview in clear English. Quotes must sta
 - Every quote on a confirmed or unclear item is copied exactly from the request.
 - No missing item has a quote.
 - Every deliverable points to a confirmed item.
-- Every question points to an unclear or missing item.
+- Every unclear item and every missing item has a question, and no question is about a confirmed item.
+- Suggestions are null for budget, dates and anything only the client knows.
 - Nothing is stated as fact that the client did not say.

@@ -1,6 +1,6 @@
 import { CATEGORY_LABEL } from "./constants";
 
-// The order sections appear in the brief
+// The order confirmed requirements appear in the overview
 const ORDER = [
   "project_type",
   "pages",
@@ -15,87 +15,98 @@ const ORDER = [
   "other",
 ];
 
-// Unique id for every line, so React can track lines while they are edited or deleted
+// Unique id for every line and question, so React can track them while they are edited
 let counter = 0;
 export const uid = () => `l${++counter}`;
 
+const oneLine = (s) => String(s ?? "").replace(/\s+/g, " ").trim();
+const rank = (cat) => {
+  const i = ORDER.indexOf(cat);
+  return i === -1 ? ORDER.length : i;
+};
+
 export function buildBrief(analysis) {
-  const sections = [];
+  const itemById = new Map(analysis.items.map((i) => [i.id, i]));
 
-  for (const cat of ORDER) {
-    const inCat = analysis.items.filter((i) => i.category === cat);
-    const confirmed = inCat.filter((i) => i.label === "confirmed");
-    const open = inCat.filter((i) => i.label !== "confirmed");
+  // Confirmed items become the project overview (and the deliverables checklist)
+  const requirements = analysis.items
+    .filter((i) => i.label === "confirmed")
+    .sort((a, b) => rank(a.category) - rank(b.category))
+    .map((i) => ({ id: uid(), text: i.text, done: false, origin: "request" }));
 
-    const lines = [
-      ...confirmed.map((i) => ({ id: uid(), text: i.text, tbc: false, sourceItemId: i.id })),
-      ...open.map((i) => ({ id: uid(), text: i.text, base: i.text, tbc: true, sourceItemId: i.id })),
-    ];
-
-    if (lines.length === 0) {
-      if (cat === "other") continue; // skip an empty "Other" section
-      lines.push({ id: uid(), text: "", tbc: true, sourceItemId: null });
-    }
-    sections.push({ key: cat, title: CATEGORY_LABEL[cat], lines });
-  }
-
-  sections.push({
-    key: "assumptions",
-    title: "Assumptions",
-    lines: [
-      {
-        id: uid(),
-        text: "No assumptions have been made. Anything the client did not state is marked To be confirmed.",
-        tbc: false,
-        sourceItemId: null,
-      },
-    ],
+  // Everything unclear or missing is a question, with a suggested answer where one exists
+  const questions = analysis.questions.map((q) => {
+    const item = itemById.get(q.relatedItemId);
+    return {
+      id: uid(),
+      text: q.question,
+      priority: q.priority,
+      suggestion: q.suggestion || "",
+      answer: "",
+      topic: item ? CATEGORY_LABEL[item.category] : "",
+    };
   });
 
-    // The checklist and the questions come from the verified analysis
-  const itemText = new Map(analysis.items.map((i) => [i.id, i.text]));
+  return { title: "Project brief", requirements, questions };
+}
 
-  const deliverables = analysis.deliverables.map((d) => ({
-    id: uid(),
-    text: d.text,
-    done: false,
-    sourceItemId: d.sourceItemId,
-  }));
+// Number of points still to be confirmed
+export const countOpen = (brief) => brief.questions.filter((q) => q.text.trim()).length;
 
-  const questions = analysis.questions.map((q) => ({
-    id: uid(),
-    text: q.question,
-    priority: q.priority,
-    about: itemText.get(q.relatedItemId) || null,
-  }));
+// The sentence that goes into the overview when a question is answered
+function answerToRequirement(q, answer) {
+  const topic = q.topic || oneLine(q.text).replace(/[?.!\s]+$/, "");
+  return `${topic}: ${answer}`;
+}
 
+// Move an answered question into the overview
+export function confirmQuestion(brief, id) {
+  const q = brief.questions.find((x) => x.id === id);
+  if (!q || !q.answer.trim()) return brief;
+  const answer = oneLine(q.answer);
+  const sug = oneLine(q.suggestion);
   return {
-    title: "Project brief",
-    overview: { text: analysis.overview || "", tbc: !analysis.overview, auto: true },
-    sections,
-    deliverables,
-    questions,
+    ...brief,
+    requirements: [
+      ...brief.requirements,
+      {
+        id: uid(),
+        text: answerToRequirement(q, answer),
+        done: false,
+        origin: sug && answer === sug ? "suggestion" : "answer",
+        answer: q.answer,
+        fromQuestion: { id: q.id, text: q.text, priority: q.priority, suggestion: q.suggestion, topic: q.topic },
+      },
+    ],
+    questions: brief.questions.filter((x) => x.id !== id),
   };
 }
 
-export function countOpen(brief) {
-  const lines = brief.sections.flatMap((s) => s.lines);
-  return lines.filter((l) => l.tbc).length + (currentOverview(brief).tbc ? 1 : 0);
+// Put an answered line back into the questions
+export function undoAnswer(brief, reqId) {
+  const r = brief.requirements.find((x) => x.id === reqId);
+  if (!r || !r.fromQuestion) return brief;
+  return {
+    ...brief,
+    requirements: brief.requirements.filter((x) => x.id !== reqId),
+    questions: [...brief.questions, { ...r.fromQuestion, answer: r.answer || "" }],
+  };
 }
-
-export const visibleLines = (lines) => lines.filter((l) => l.text.trim() || l.tbc);
 
 const PRIORITY_RANK = { high: 0, medium: 1, low: 2 };
 
-// Put the most important questions first (the sort keeps the order of equal ones)
+// Most important questions first (the sort keeps the order of equal ones)
 export const sortByPriority = (questions) =>
   [...questions].sort((a, b) => PRIORITY_RANK[a.priority] - PRIORITY_RANK[b.priority]);
 
 // The message the user pastes into chat or email
-export function questionsToText(questions) {
+export function questionsToText(questions, withSuggestions = true) {
   const lines = questions
     .filter((q) => q.text.trim())
-    .map((q, i) => `${i + 1}. ${q.text.trim()}`);
+    .map((q, i) => {
+      const sug = withSuggestions ? oneLine(q.suggestion) : "";
+      return `${i + 1}. ${oneLine(q.text)}${sug ? ` (Suggestion: ${sug})` : ""}`;
+    });
   if (lines.length === 0) return "";
   return [
     "Hi! Before I start, I have a few questions about your project:",
@@ -105,12 +116,13 @@ export function questionsToText(questions) {
     "Thank you!",
   ].join("\n");
 }
-const oneLine = (s) => s.replace(/\s+/g, " ").trim();
 
-// Turn the brief into Markdown text. Used for copying and for the .md download.
+// The whole brief as Markdown, for copying and downloading
 export function briefToMarkdown(brief, original = "") {
   const out = [];
   const open = countOpen(brief);
+  const reqs = brief.requirements.filter((r) => r.text.trim());
+  const questions = brief.questions.filter((q) => q.text.trim());
 
   out.push(`# ${oneLine(brief.title) || "Project brief"}`, "");
   out.push(
@@ -120,39 +132,26 @@ export function briefToMarkdown(brief, original = "") {
     ""
   );
 
-  const line = (l) => {
-    const t = oneLine(l.text);
-    if (l.tbc) return t ? `- **To be confirmed:** ${t}` : "- **To be confirmed**";
-    return `- ${t}`;
-  };
-
-  const overview = visibleLines([currentOverview(brief)]);
-  if (overview.length) out.push("## Project overview", "", ...overview.map(line), "");
-
-  for (const s of brief.sections) {
-    const shown = visibleLines(s.lines);
-    if (!shown.length) continue;
-    out.push(`## ${s.title}`, "", ...shown.map(line), "");
-  }
-
-  const deliverables = brief.deliverables.filter((d) => d.text.trim());
-  if (deliverables.length) {
+  out.push("## Project overview and deliverables", "");
+  if (reqs.length) {
     out.push(
-      "## Deliverables checklist",
-      "",
-      ...deliverables.map((d) => `- [${d.done ? "x" : " "}] ${oneLine(d.text)}`),
-      ""
+      ...reqs.map(
+        (r) =>
+          `- [${r.done ? "x" : " "}] ${oneLine(r.text)}${r.origin === "suggestion" ? " *(proposed, to be agreed)*" : ""}`
+      )
     );
+  } else {
+    out.push("Nothing has been confirmed yet.");
   }
+  out.push("");
 
-  const questions = brief.questions.filter((q) => q.text.trim());
   if (questions.length) {
-    out.push(
-      "## Questions for the client",
-      "",
-      ...questions.map((q, i) => `${i + 1}. ${oneLine(q.text)}`),
-      ""
-    );
+    out.push("## To be confirmed", "");
+    questions.forEach((q, i) => {
+      out.push(`${i + 1}. ${oneLine(q.text)}`);
+      if (oneLine(q.suggestion)) out.push(`   - Suggestion: ${oneLine(q.suggestion)}`);
+    });
+    out.push("");
   }
 
   if (original.trim()) {
@@ -166,27 +165,8 @@ export function briefToMarkdown(brief, original = "") {
 
   out.push(
     "---",
-    "*Draft prepared with BriefReady from the client's request. Items marked To be confirmed have not been agreed.*",
+    "*Draft prepared with BriefReady from the client's request. Points under To be confirmed have not been agreed.*",
     ""
   );
   return out.join("\n");
-}
-
-// An overview written from the confirmed lines as they are right now
-export function autoOverview(brief) {
-  const confirmed = brief.sections
-    .filter((s) => s.key !== "assumptions")
-    .flatMap((s) => s.lines)
-    .filter((l) => !l.tbc && l.text.trim())
-    .map((l) => oneLine(l.text).replace(/[.\s]+$/, ""));
-  return confirmed.length ? `Confirmed so far: ${confirmed.join("; ")}.` : "";
-}
-
-// The overview to show: live while "auto", the user's own text once they edit it
-export function currentOverview(brief) {
-  if (brief.overview.auto) {
-    const text = autoOverview(brief);
-    return { text, tbc: !text, auto: true };
-  }
-  return brief.overview;
 }

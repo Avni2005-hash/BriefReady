@@ -107,7 +107,8 @@ const oneOf = (v, list, fallback) => (list.includes(v) ? v : fallback);
 const overlaps = (a, b) =>
   a.start != null && b.start != null && a.start < b.end && b.start < a.end;
 const PRIORITY_ORDER = { high: 0, medium: 1, low: 2 };
-
+// Questions about these topics never get a suggestion: only the client knows the answer
+const NO_SUGGESTION = new Set(["budget", "timeline"]);
 // ---------- Main ----------
 export function verifyAnalysis(original, raw) {
   const stats = {
@@ -248,38 +249,43 @@ export function verifyAnalysis(original, raw) {
   }
   deliverables.forEach((d) => delete d.key);
 
-  // 6. Questions: only about unclear or missing items
+    // 6. Questions: one for every unresolved item, never about something already confirmed
   const questions = [];
   const seen = new Set();
-  for (const q of Array.isArray(raw.questions) ? raw.questions.slice(0, 20) : []) {
+  for (const q of Array.isArray(raw.questions) ? raw.questions.slice(0, 30) : []) {
     const question = clean(q?.question, 400);
     if (!question || seen.has(question.toLowerCase())) continue;
-    seen.add(question.toLowerCase());
-    let related = idMap.has(q.relatedItemId) ? idMap.get(q.relatedItemId) : null;
+
+    const related = idMap.has(q.relatedItemId) ? idMap.get(q.relatedItemId) : null;
     const target = related != null ? byId.get(related) : null;
-    if (target && target.label === "confirmed") related = null;
+    if (target && target.label === "confirmed") continue; // already settled
+    seen.add(question.toLowerCase());
+
+    let suggestion = clean(q?.suggestion, 200) || null;
+    if (!target || NO_SUGGESTION.has(target.category)) suggestion = null;
+
     questions.push({
       question,
       priority: oneOf(q.priority, PRIORITIES, target?.priority || "medium"),
       relatedItemId: related,
+      suggestion,
       generated: false,
     });
   }
-  // Make sure nothing important is left unasked
+  // Make sure every unresolved item is asked about
   for (const item of items) {
-    const needs = item.label === "unclear" || (item.label === "missing" && item.priority === "high");
-    if (!needs || questions.some((q) => q.relatedItemId === item.id)) continue;
+    if (item.label === "confirmed" || questions.some((q) => q.relatedItemId === item.id)) continue;
     const hit = ruleHits.find((h) => overlaps(h, item));
     questions.push({
       question: hit ? hit.question : `Please clarify: ${item.text}`,
       priority: item.priority,
       relatedItemId: item.id,
+      suggestion: null,
       generated: true,
     });
     stats.questionsAdded++;
   }
   questions.sort((a, b) => PRIORITY_ORDER[a.priority] - PRIORITY_ORDER[b.priority]);
-
   // 7. Risks
   const risks = (Array.isArray(raw.risks) ? raw.risks.slice(0, 8) : [])
     .map((r) => ({ text: clean(r?.text, 400), severity: oneOf(r?.severity, PRIORITIES, "medium") }))
@@ -298,7 +304,7 @@ export function verifyAnalysis(original, raw) {
     items,
     vagueTerms,
     deliverables,
-    questions: questions.slice(0, 20),
+    questions: questions.slice(0, 25),
     risks,
     verification: stats,
   };

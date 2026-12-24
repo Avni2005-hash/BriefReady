@@ -1,23 +1,7 @@
 import { useState } from "react";
+import { countOpen, briefToMarkdown } from "../brief";
 import { copyText } from "../clipboard";
 import { downloadTextFile, fileSlug } from "../download";
-import { visibleLines, countOpen, briefToMarkdown, currentOverview } from "../brief";
-
-// One line of the final brief: either a bullet, or a "To be confirmed" tag
-function Line({ tbc, text }) {
-  return (
-    <li className="flex items-start gap-2 text-sm leading-7 text-slate-900">
-      {tbc ? (
-        <span className="mt-1 shrink-0 rounded bg-amber-100 px-1.5 text-xs font-semibold leading-5 text-amber-900">
-          To be confirmed
-        </span>
-      ) : (
-        <span className="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400" />
-      )}
-      <span>{text.trim()}</span>
-    </li>
-  );
-}
 
 const H2 = "border-b border-slate-200 pb-1 text-lg font-semibold text-slate-900";
 
@@ -25,12 +9,8 @@ export default function BriefPreview({ brief, original, onEdit }) {
   const [message, setMessage] = useState("");
 
   const open = countOpen(brief);
-  const overview = visibleLines([currentOverview(brief)]);
-  const deliverables = brief.deliverables.filter((d) => d.text.trim());
+  const requirements = brief.requirements.filter((r) => r.text.trim());
   const questions = brief.questions.filter((q) => q.text.trim());
-  const sections = brief.sections
-    .map((s) => ({ ...s, shown: visibleLines(s.lines) }))
-    .filter((s) => s.shown.length > 0);
 
   function say(text) {
     setMessage(text);
@@ -110,53 +90,52 @@ export default function BriefPreview({ brief, original, onEdit }) {
             : "Everything is confirmed"}
         </p>
 
-        {overview.length > 0 && (
-          <section className="mt-6 break-inside-avoid">
-            <h2 className={H2}>Project overview</h2>
-            <ul className="mt-2">
-              <Line tbc={overview[0].tbc} text={overview[0].text} />
-            </ul>
-          </section>
-        )}
-
-        {sections.map((s) => (
-          <section key={s.key} className="mt-6 break-inside-avoid">
-            <h2 className={H2}>{s.title}</h2>
+        <section className="mt-6 break-inside-avoid">
+          <h2 className={H2}>Project overview and deliverables</h2>
+          {requirements.length === 0 ? (
+            <p className="mt-2 text-sm text-slate-600">Nothing has been confirmed yet.</p>
+          ) : (
             <ul className="mt-2 space-y-1">
-              {s.shown.map((l) => (
-                <Line key={l.id} tbc={l.tbc} text={l.text} />
-              ))}
-            </ul>
-          </section>
-        ))}
-
-        {deliverables.length > 0 && (
-          <section className="mt-6 break-inside-avoid">
-            <h2 className={H2}>Deliverables checklist</h2>
-            <ul className="mt-2 space-y-1">
-              {deliverables.map((d) => (
-                <li key={d.id} className="flex items-start gap-2 text-sm leading-7 text-slate-900">
+              {requirements.map((r) => (
+                <li key={r.id} className="flex items-start gap-2 text-sm leading-7 text-slate-900">
                   <span
                     role="img"
-                    aria-label={d.done ? "Done" : "Not done"}
+                    aria-label={r.done ? "Delivered" : "Not delivered"}
                     className="mt-1.5 flex h-4 w-4 shrink-0 items-center justify-center rounded border border-slate-400 text-xs leading-none text-green-700"
                   >
-                    {d.done ? "\u2713" : ""}
+                    {r.done ? "\u2713" : ""}
                   </span>
-                  <span className={d.done ? "text-slate-500 line-through" : ""}>{d.text.trim()}</span>
+                  <span className={r.done ? "text-slate-500 line-through" : ""}>
+                    {r.text.trim()}
+                    {r.origin === "suggestion" && (
+                      <span className="ml-2 rounded bg-sky-100 px-1.5 py-0.5 text-xs font-semibold text-sky-800 no-underline">
+                        Proposed
+                      </span>
+                    )}
+                  </span>
                 </li>
               ))}
             </ul>
-          </section>
-        )}
+          )}
+        </section>
 
         {questions.length > 0 && (
           <section className="mt-6 break-inside-avoid">
-            <h2 className={H2}>Questions for the client</h2>
-            <ol className="mt-2 list-decimal space-y-1 pl-6 text-sm leading-7 text-slate-900">
-              {questions.map((q) => (
-                <li key={q.id}>{q.text.trim()}</li>
-              ))}
+            <h2 className={H2}>To be confirmed</h2>
+            <ol className="mt-2 list-decimal space-y-2 pl-6 text-sm leading-7 text-slate-900">
+              {questions.map((q) => {
+                const suggestion = (q.suggestion || "").trim();
+                return (
+                  <li key={q.id}>
+                    {q.text.trim()}
+                    {suggestion && (
+                      <span className="block text-xs italic leading-5 text-slate-500">
+                        Suggestion: {suggestion}
+                      </span>
+                    )}
+                  </li>
+                );
+              })}
             </ol>
           </section>
         )}
@@ -171,8 +150,8 @@ export default function BriefPreview({ brief, original, onEdit }) {
         )}
 
         <p className="mt-8 border-t border-slate-200 pt-3 text-xs text-slate-500">
-          Draft prepared with BriefReady from the client's request. Items marked
-          To be confirmed have not been agreed.
+          Draft prepared with BriefReady from the client's request. Points under To be
+          confirmed have not been agreed.
         </p>
       </article>
     </div>
