@@ -10,7 +10,7 @@ const PORT = process.env.PORT || 5000;
 // Allow one or more frontend origins, comma separated in .env
 const allowedOrigins = (process.env.CLIENT_ORIGIN || "http://localhost:5173")
   .split(",")
-  .map((o) => o.trim());
+  .map((o) => o.trim().replace(/\/+$/, ""));
 
 // Needed on hosts like Render, which put a proxy in front of your app
 app.set("trust proxy", 1);

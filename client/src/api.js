@@ -1,7 +1,7 @@
 // All calls to the BriefReady server live here.
 // In development, Vite forwards /api to the Express server.
 // When deployed, set VITE_API_URL to the server's address.
-const BASE = import.meta.env.VITE_API_URL || "";
+const BASE = (import.meta.env.VITE_API_URL || "").replace(/\/+$/, "");
 
 export async function analyze(text) {
   const controller = new AbortController();
