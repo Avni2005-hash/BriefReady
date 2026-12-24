@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { visibleLines, countOpen, briefToMarkdown } from "../brief";
 import { copyText } from "../clipboard";
 import { downloadTextFile, fileSlug } from "../download";
+import { visibleLines, countOpen, briefToMarkdown, currentOverview } from "../brief";
 
 // One line of the final brief: either a bullet, or a "To be confirmed" tag
 function Line({ tbc, text }) {
@@ -25,7 +25,7 @@ export default function BriefPreview({ brief, original, onEdit }) {
   const [message, setMessage] = useState("");
 
   const open = countOpen(brief);
-  const overview = visibleLines([brief.overview]);
+  const overview = visibleLines([currentOverview(brief)]);
   const deliverables = brief.deliverables.filter((d) => d.text.trim());
   const questions = brief.questions.filter((q) => q.text.trim());
   const sections = brief.sections

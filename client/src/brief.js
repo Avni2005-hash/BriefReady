@@ -29,7 +29,7 @@ export function buildBrief(analysis) {
 
     const lines = [
       ...confirmed.map((i) => ({ id: uid(), text: i.text, tbc: false, sourceItemId: i.id })),
-      ...open.map((i) => ({ id: uid(), text: i.text, tbc: true, sourceItemId: i.id })),
+      ...open.map((i) => ({ id: uid(), text: i.text, base: i.text, tbc: true, sourceItemId: i.id })),
     ];
 
     if (lines.length === 0) {
@@ -71,7 +71,7 @@ export function buildBrief(analysis) {
 
   return {
     title: "Project brief",
-    overview: { text: analysis.overview || "", tbc: !analysis.overview },
+    overview: { text: analysis.overview || "", tbc: !analysis.overview, auto: true },
     sections,
     deliverables,
     questions,
@@ -80,7 +80,7 @@ export function buildBrief(analysis) {
 
 export function countOpen(brief) {
   const lines = brief.sections.flatMap((s) => s.lines);
-  return lines.filter((l) => l.tbc).length + (brief.overview.tbc ? 1 : 0);
+  return lines.filter((l) => l.tbc).length + (currentOverview(brief).tbc ? 1 : 0);
 }
 
 export const visibleLines = (lines) => lines.filter((l) => l.text.trim() || l.tbc);
@@ -126,7 +126,7 @@ export function briefToMarkdown(brief, original = "") {
     return `- ${t}`;
   };
 
-  const overview = visibleLines([brief.overview]);
+  const overview = visibleLines([currentOverview(brief)]);
   if (overview.length) out.push("## Project overview", "", ...overview.map(line), "");
 
   for (const s of brief.sections) {
@@ -170,4 +170,23 @@ export function briefToMarkdown(brief, original = "") {
     ""
   );
   return out.join("\n");
+}
+
+// An overview written from the confirmed lines as they are right now
+export function autoOverview(brief) {
+  const confirmed = brief.sections
+    .filter((s) => s.key !== "assumptions")
+    .flatMap((s) => s.lines)
+    .filter((l) => !l.tbc && l.text.trim())
+    .map((l) => oneLine(l.text).replace(/[.\s]+$/, ""));
+  return confirmed.length ? `Confirmed so far: ${confirmed.join("; ")}.` : "";
+}
+
+// The overview to show: live while "auto", the user's own text once they edit it
+export function currentOverview(brief) {
+  if (brief.overview.auto) {
+    const text = autoOverview(brief);
+    return { text, tbc: !text, auto: true };
+  }
+  return brief.overview;
 }

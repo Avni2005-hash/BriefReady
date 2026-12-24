@@ -1,4 +1,4 @@
-import { uid, countOpen } from "../brief";
+import { uid, countOpen, currentOverview } from "../brief";
 import AutoTextarea from "./AutoTextarea";
 // One line of the brief: status chip, editable text, remove button
 function LineRow({ tbc, onToggle, value, onChange, onRemove, placeholder }) {
@@ -43,8 +43,24 @@ export default function BriefEditor({ brief, setBrief, onReset }) {
   const open = countOpen(brief);
 
   const setTitle = (title) => setBrief((b) => ({ ...b, title }));
+  const overview = currentOverview(brief);
+
+  // Any manual change takes the overview off "auto", so your own wording is never overwritten
   const setOverview = (patch) =>
-    setBrief((b) => ({ ...b, overview: { ...b.overview, ...patch } }));
+    setBrief((b) => ({ ...b, overview: { ...currentOverview(b), ...patch, auto: false } }));
+
+  const rebuildOverview = () =>
+    setBrief((b) => ({ ...b, overview: { text: "", tbc: true, auto: true } }));
+
+  // Typing a real answer into an unresolved line makes it confirmed
+  const editText = (key, id, text) =>
+    changeSection(key, (lines) =>
+      lines.map((l) => {
+        if (l.id !== id) return l;
+        const answered = l.tbc && text.trim() && text.trim() !== (l.base || "").trim();
+        return { ...l, text, tbc: answered ? false : l.tbc };
+      })
+    );
 
   const changeSection = (key, fn) =>
     setBrief((b) => ({
@@ -107,19 +123,34 @@ export default function BriefEditor({ brief, setBrief, onReset }) {
       </div>
 
       {/* Overview */}
-      <section className="mt-5 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-        <h2 className="text-lg font-semibold text-slate-900">Project overview</h2>
+            <section className="mt-5 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-lg font-semibold text-slate-900">Project overview</h2>
+          {!overview.auto && (
+            <button
+              type="button"
+              onClick={rebuildOverview}
+              className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+            >
+              Rebuild from confirmed lines
+            </button>
+          )}
+        </div>
+        <p className="mt-1 text-xs text-slate-500">
+          {overview.auto
+            ? "This updates by itself from your confirmed lines. Edit it to write your own."
+            : "You have written this yourself, so it no longer updates by itself."}
+        </p>
         <ul className="mt-3">
           <LineRow
-            tbc={brief.overview.tbc}
-            onToggle={() => setOverview({ tbc: !brief.overview.tbc })}
-            value={brief.overview.text}
-            onChange={(text) => setOverview({ text })}
+            tbc={overview.tbc}
+            onToggle={() => setOverview({ tbc: !overview.tbc })}
+            value={overview.text}
+            onChange={(text) => setOverview({ text, tbc: !text.trim() })}
             placeholder="To be confirmed"
           />
         </ul>
       </section>
-
       {/* One section per area */}
       {brief.sections.map((s) => (
         <section key={s.key} className="mt-5 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
@@ -131,7 +162,7 @@ export default function BriefEditor({ brief, setBrief, onReset }) {
                 tbc={l.tbc}
                 onToggle={() => updateLine(s.key, l.id, { tbc: !l.tbc })}
                 value={l.text}
-                onChange={(text) => updateLine(s.key, l.id, { text })}
+                onChange={(text) => editText(s.key, l.id, text)}
                 onRemove={() => removeLine(s.key, l.id)}
                 placeholder={l.tbc ? "To be confirmed" : "Write a requirement"}
               />
